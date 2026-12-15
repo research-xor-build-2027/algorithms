@@ -1,4 +1,7 @@
-from _general import ListNode, compare_two_linked_list
+try:
+  from ._general import ListNode, compare_two_linked_list
+except ImportError:
+  from _general import ListNode, compare_two_linked_list
 
 '''
 19. Remove Nth Node From End of List (Added Dec 13 2026)
