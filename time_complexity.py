@@ -5,6 +5,7 @@ from hash_map.bulls_cows import get_hint
 from hash_map.ransom_note import can_construct
 from heap.top_k_frequent_elements import top_k_frequent
 from linked_list.remove_nth_node import remove_nth_from_end
+from bit_manipulation.add_binary import add_binary
 
 try:
   from ._general import ListNode, compare_two_linked_list, compare_two_lists
@@ -49,9 +50,17 @@ def run_test_ransom_note():
   print("The time took to run ransom_note is", end_time - start_time)
 
 
+def run_test_add_binary():
+  start_time = timeit.default_timer()
+  assert add_binary("1010", "1011") == "10101"
+  end_time = timeit.default_timer()
+  print("The time took to run add_binary is", end_time - start_time)
+
+
 if __name__ == "__main__":
   run_test_ugly_number_three()
   run_test_remove_nth_node()
   run_test_bulls_cows()
   run_test_top_k_frequent_element()
   run_test_ransom_note()
+  run_test_add_binary()
