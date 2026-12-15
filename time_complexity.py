@@ -1,8 +1,8 @@
 import timeit
 
-from linked_list._general import ListNode
 from binary_search.ugly_number_three import nth_ugly_number
 from hash_map.bulls_cows import get_hint
+from linked_list._general import ListNode
 from linked_list.remove_nth_node import remove_nth_from_end
 
 
