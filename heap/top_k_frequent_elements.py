@@ -25,7 +25,7 @@ It is guaranteed that the answer is unique.
 Follow up: Your algorithm's time complexity must be better than O(n log n), where n is the array's size.
 '''
 
-def topKFrequent(nums: list[int], k: int) -> list[int]:
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
   counter = {}
   for num in nums:
     counter[num] = counter[num] + 1 if num in counter else 1
@@ -38,6 +38,10 @@ def topKFrequent(nums: list[int], k: int) -> list[int]:
     result.append(heappop(heap_creation)[1])
     k -= 1 
   return result
+if __name__ == "__main__":
+  assert top_k_frequent([1, 2, 3, 4, 5, 5], 1) == [5]
+  assert top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2) == [4, 5] or [5, 4]
+
 
 '''
 Time complexity : O(N+Nlogk) if k < N and O(1) in the particular case of N=k. That ensures time complexity to be better than O(NlogN).
