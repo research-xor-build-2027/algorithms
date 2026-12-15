@@ -1,6 +1,12 @@
 from heapq import heappop, heappush
 
-'''
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from _general import compare_two_lists
+
+"""
 347. Top K Frequent Elements
 Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.
 
@@ -23,7 +29,8 @@ k is in the range [1, the number of unique elements in the array].
 It is guaranteed that the answer is unique.
  
 Follow up: Your algorithm's time complexity must be better than O(n log n), where n is the array's size.
-'''
+"""
+
 
 def top_k_frequent(nums: list[int], k: int) -> list[int]:
   counter = {}
@@ -36,14 +43,19 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
 
   while k > 0:
     result.append(heappop(heap_creation)[1])
-    k -= 1 
+    k -= 1
   return result
+
+
 if __name__ == "__main__":
   assert top_k_frequent([1, 2, 3, 4, 5, 5], 1) == [5]
-  assert top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2) == [4, 5] or [5, 4]
+  assert (
+    compare_two_lists(top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2), [4, 5])
+    == True
+  )
 
 
-'''
+"""
 Time complexity : O(N+Nlogk) if k < N and O(1) in the particular case of N=k. That ensures time complexity to be better than O(NlogN).
 Space complexity : O(N+k) to store the hash map with not more N elements and a heap with k elements.
-'''
+"""

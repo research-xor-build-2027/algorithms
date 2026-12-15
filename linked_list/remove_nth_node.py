@@ -1,9 +1,10 @@
-try:
-  from ._general import ListNode, compare_two_linked_list
-except ImportError:
-  from _general import ListNode, compare_two_linked_list
+import os
+import sys
 
-'''
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from _general import ListNode, compare_two_linked_list
+
+"""
 19. Remove Nth Node From End of List (Added Dec 13 2026)
 
 Given the head of a linked list, remove the nth node from the end of the list and return its head.
@@ -25,35 +26,42 @@ The number of nodes in the list is sz.
 1 <= sz <= 30
 0 <= Node.val <= 100
 1 <= n <= sz
-'''
+"""
+
 
 def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:
   count = 0
   curr = head
   while curr:
-      count += 1
-      curr = curr.next
-  index = count - n 
+    count += 1
+    curr = curr.next
+  index = count - n
 
   if index == 0:
-      return head.next if head.next else None
+    return head.next if head.next else None
 
   curr_new = head
   for _ in range(index - 1):
-      curr_new = curr_new.next
+    curr_new = curr_new.next
   curr_new.next = curr_new.next.next
   return head
 
-if __name__ == "__main__":
-    example_two = ListNode(2)
-    example_two_result = None
-    example_three_node_2 = ListNode(2)
-    example_three_node_1 = ListNode(1, example_three_node_2)
-    example_three_result = ListNode(1)
-    assert remove_nth_from_end(example_two, 1) == example_two_result
-    assert compare_two_linked_list(remove_nth_from_end(example_three_node_1, 1), example_three_result, 1) == True
 
-'''
+if __name__ == "__main__":
+  example_two = ListNode(2)
+  example_two_result = None
+  example_three_node_2 = ListNode(2)
+  example_three_node_1 = ListNode(1, example_three_node_2)
+  example_three_result = ListNode(1)
+  assert remove_nth_from_end(example_two, 1) == example_two_result
+  assert (
+    compare_two_linked_list(
+      remove_nth_from_end(example_three_node_1, 1), example_three_result, 1
+    )
+    == True
+  )
+
+"""
 Time complexity : O(L).
 The algorithm makes two traversal of the list, first to calculate list length L and second to find the (L-n) th node. There are 2L-n operations and time complexity is O(L).
 
@@ -61,4 +69,4 @@ Space complexity : O(1).
 We only used constant extra space.
 
 Note: The one-pass algorithm uses two pointers.
-'''
+"""

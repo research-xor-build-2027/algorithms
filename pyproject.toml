@@ -1,0 +1,47 @@
+[tool.ruff]
+line-length = 80 # Stricter PEP 8 width (default is 88)
+indent-width = 2
+# Enable unstable/upcoming strict formatting and lint rules
+preview = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+# Enforce Unix line endings across all OSes
+line-ending = "lf"
+# Format Python code examples inside docstrings
+docstring-code-format = true
+docstring-code-line-length = 72
+# Ignore trailing commas so wrapping is strictly deterministic
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint]
+# Enable every single rule Ruff supports (900+ rules)
+select = ["ALL"]
+
+# Ignore only rules that directly conflict with `ruff format`
+ignore = [
+    "COM812", # Missing trailing comma (conflicts with formatter)
+    "COM819", # Prohibited trailing comma
+    "D206",   # Indent with spaces (handled by formatter)
+    "D300",   # Use triple double quotes (handled by formatter)
+    "E111",   # Indentation is not a multiple of four
+    "E114",   # Indentation is not a multiple of four (comment)
+    "E117",   # Over-indented
+    "E501",   # Line too long (let the formatter handle wrapping)
+    "ISC001", # Implicit string concatenation (conflicts with formatter)
+    "ISC002", # Multiline implicit string concatenation
+    "Q000",   # Bad quotes inline string
+    "Q001",   # Bad quotes multiline string
+    "Q002",   # Bad quotes docstring
+    "Q003",   # Avoidable escaped quote
+    "W191",   # Tab indentation
+]
+
+[tool.ruff.lint.isort]
+# Required when skip-magic-trailing-comma = true
+split-on-trailing-comma = false
+force-single-line = true # One import per line for cleaner git diffs
+
+[tool.ruff.lint.pydocstyle]
+convention = "google" # Enforce strict Google-style docstrings (or "numpy" / "pep257")
