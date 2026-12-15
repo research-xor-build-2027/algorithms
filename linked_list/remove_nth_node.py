@@ -1,3 +1,8 @@
+try:
+  from ._general import ListNode, compare_two_linked_list
+except ImportError:
+  from _general import ListNode, compare_two_linked_list
+
 '''
 19. Remove Nth Node From End of List (Added Dec 13 2026)
 
@@ -21,10 +26,6 @@ The number of nodes in the list is sz.
 0 <= Node.val <= 100
 1 <= n <= sz
 '''
-class ListNode:
-  def __init__(self, val=0, next=None):
-    self.val = val
-    self.next = next
 
 def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:
   count = 0
@@ -50,7 +51,7 @@ if __name__ == "__main__":
     example_three_node_1 = ListNode(1, example_three_node_2)
     example_three_result = ListNode(1)
     assert remove_nth_from_end(example_two, 1) == example_two_result
-    #assert remove_nth_from_end(example_three_node_1, 1) == example_three_result
+    assert compare_two_linked_list(remove_nth_from_end(example_three_node_1, 1), example_three_result, 1) == True
 
 '''
 Time complexity : O(L).
