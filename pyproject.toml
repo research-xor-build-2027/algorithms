@@ -3,10 +3,6 @@ line-length = 80 # Stricter PEP 8 width (default is 88)
 indent-width = 2
 # Enable unstable/upcoming strict formatting and lint rules
 preview = true
-include = [
-    "pyproject.toml",
-    "algorithms/**/*.py",
-]
 
 [tool.ruff.format]
 quote-style = "double"

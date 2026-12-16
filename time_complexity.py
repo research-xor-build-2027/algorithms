@@ -1,11 +1,14 @@
 import timeit
 
 from binary_search.ugly_number_three import nth_ugly_number
+from binary_search.find_minimum_rotated_sorted_array import find_min
 from hash_map.bulls_cows import get_hint
 from hash_map.ransom_note import can_construct
 from heap.top_k_frequent_elements import top_k_frequent
 from linked_list.remove_nth_node import remove_nth_from_end
 from bit_manipulation.add_binary import add_binary
+from breadth_first_search.find_all_groups import find_farmland
+from stack.remove_k_digits import remove_k_digits
 
 try:
   from ._general import ListNode, compare_two_linked_list, compare_two_lists
@@ -18,6 +21,13 @@ def run_test_ugly_number_three():
   assert nth_ugly_number(1000, 24, 120, 60) == 19992
   end_time = timeit.default_timer()
   print("The time took to run nth_ugly_number is", end_time - start_time)
+
+
+def run_test_find_min():
+  start_time = timeit.default_timer()
+  assert find_min([11, 13, 15, 17]) == 11
+  end_time = timeit.default_timer()
+  print("The time took to run find_min is", end_time - start_time)
 
 
 def run_test_remove_nth_node():
@@ -57,6 +67,16 @@ def run_test_add_binary():
   print("The time took to run add_binary is", end_time - start_time)
 
 
+def run_test_remove_k_digits():
+  start_time = timeit.default_timer()
+  assert (
+    remove_k_digits("120836125209383484562351250483275623", 9)
+    == "9383484562351250483275623"
+  )
+  end_time = timeit.default_timer()
+  print("The time took to remove_k_digits is", end_time - start_time)
+
+
 if __name__ == "__main__":
   run_test_ugly_number_three()
   run_test_remove_nth_node()
@@ -64,3 +84,4 @@ if __name__ == "__main__":
   run_test_top_k_frequent_element()
   run_test_ransom_note()
   run_test_add_binary()
+  run_test_remove_k_digits()
