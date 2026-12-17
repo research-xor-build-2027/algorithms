@@ -23,11 +23,7 @@ def add_binary(a: str, b: str) -> str:
     longer, shorter = b_reverse, a_reverse
   carry, new_sum = 0, ""
   for idx in range(len(longer)):
-    total = (
-      int(longer[idx])
-      if idx >= len(shorter)
-      else int(longer[idx]) + int(shorter[idx])
-    )
+    total = int(longer[idx]) if idx >= len(shorter) else int(longer[idx]) + int(shorter[idx])
     new_sum = new_sum + "0" if (total + carry) % 2 == 0 else new_sum + "1"
     carry = 0 if total + carry <= 1 else 1
   new_sum += "1" if carry == 1 else ""

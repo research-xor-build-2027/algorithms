@@ -33,15 +33,7 @@ def nth_ugly_number(n: int, a: int, b: int, c: int) -> int:
 
   # exclusion-inclusion principle
   def count_ugly(x: int) -> int:
-    return (
-      x // a
-      + x // b
-      + x // c
-      - x // lcm_ab
-      - x // lcm_ac
-      - x // lcm_bc
-      + x // lcm_abc
-    )
+    return x // a + x // b + x // c - x // lcm_ab - x // lcm_ac - x // lcm_bc + x // lcm_abc
 
   start, end = 1, 2 * 10**9
   while start < end:

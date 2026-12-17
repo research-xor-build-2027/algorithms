@@ -43,10 +43,7 @@ def remove_k_digits(num: str, k: int) -> str:
 
 if __name__ == "__main__":
   assert remove_k_digits("1432219", 3) == "1219"
-  assert (
-    remove_k_digits("120836125209383484562351250483275623", 9)
-    == "9383484562351250483275623"
-  )
+  assert remove_k_digits("120836125209383484562351250483275623", 9) == "9383484562351250483275623"
 """
 Time complexity : O(N). Although there are nested loops, the inner loop is bounded to be run at most k times globally.
 Space complexity : O(N). We have a stack which would hold all the input digits in the worst case.

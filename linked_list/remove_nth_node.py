@@ -54,12 +54,7 @@ if __name__ == "__main__":
   example_three_node_1 = ListNode(1, example_three_node_2)
   example_three_result = ListNode(1)
   assert remove_nth_from_end(example_two, 1) == example_two_result
-  assert (
-    compare_two_linked_list(
-      remove_nth_from_end(example_three_node_1, 1), example_three_result, 1
-    )
-    == True
-  )
+  assert compare_two_linked_list(remove_nth_from_end(example_three_node_1, 1), example_three_result, 1) == True
 
 """
 Time complexity : O(L).
