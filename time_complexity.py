@@ -9,6 +9,7 @@ from linked_list.remove_nth_node import remove_nth_from_end
 from bit_manipulation.add_binary import add_binary
 from breadth_first_search.find_all_groups import find_farmland
 from stack.remove_k_digits import remove_k_digits
+from dynamic_programming.decode_ways import num_decodings
 
 try:
   from ._general import ListNode, compare_two_linked_list, compare_two_lists
@@ -30,27 +31,11 @@ def run_test_find_min():
   print("The time took to run find_min is", end_time - start_time)
 
 
-def run_test_remove_nth_node():
-  start_time = timeit.default_timer()
-  example_two = ListNode(2)
-  example_two_result = None
-  assert remove_nth_from_end(example_two, 1) == example_two_result
-  end_time = timeit.default_timer()
-  print("The time took to run remove_nth_node is", end_time - start_time)
-
-
 def run_test_bulls_cows():
   start_time = timeit.default_timer()
   assert get_hint("1123", "0111") == "1A1B"
   end_time = timeit.default_timer()
   print("The time took to run bulls_cows is", end_time - start_time)
-
-
-def run_test_top_k_frequent_element():
-  start_time = timeit.default_timer()
-  assert top_k_frequent([1, 2, 1, 2, 1, 2, 3, 1, 3, 2], 2) == [1, 2]
-  end_time = timeit.default_timer()
-  print("The time took to run top_k_frequent_element is", end_time - start_time)
 
 
 def run_test_ransom_note():
@@ -60,11 +45,37 @@ def run_test_ransom_note():
   print("The time took to run ransom_note is", end_time - start_time)
 
 
+def run_test_top_k_frequent_element():
+  start_time = timeit.default_timer()
+  assert top_k_frequent([1, 2, 1, 2, 1, 2, 3, 1, 3, 2], 2) == [1, 2]
+  end_time = timeit.default_timer()
+  print("The time took to run top_k_frequent_element is", end_time - start_time)
+
+
+def run_test_remove_nth_node():
+  start_time = timeit.default_timer()
+  example_two = ListNode(2)
+  example_two_result = None
+  assert remove_nth_from_end(example_two, 1) == example_two_result
+  end_time = timeit.default_timer()
+  print("The time took to run remove_nth_node is", end_time - start_time)
+
+
 def run_test_add_binary():
   start_time = timeit.default_timer()
   assert add_binary("1010", "1011") == "10101"
   end_time = timeit.default_timer()
   print("The time took to run add_binary is", end_time - start_time)
+
+
+def run_test_find_farmland():
+  start_time = timeit.default_timer()
+  assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [
+    [0, 0, 0, 0],
+    [1, 1, 2, 2],
+  ]
+  end_time = timeit.default_timer()
+  print("The time took to run find_farmland is", end_time - start_time)
 
 
 def run_test_remove_k_digits():
@@ -77,11 +88,21 @@ def run_test_remove_k_digits():
   print("The time took to remove_k_digits is", end_time - start_time)
 
 
+def run_test_decode_ways():
+  start_time = timeit.default_timer()
+  assert num_decodings("226") == 3
+  end_time = timeit.default_timer()
+  print("The time took to decode_ways is", end_time - start_time)
+
+
 if __name__ == "__main__":
   run_test_ugly_number_three()
-  run_test_remove_nth_node()
+  run_test_find_min()
   run_test_bulls_cows()
-  run_test_top_k_frequent_element()
   run_test_ransom_note()
+  run_test_remove_nth_node()
+  run_test_top_k_frequent_element()
   run_test_add_binary()
+  run_test_find_farmland()
   run_test_remove_k_digits()
+  run_test_decode_ways()
