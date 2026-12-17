@@ -7,9 +7,7 @@ class ListNode:
     self.next = next
 
 
-def compare_two_linked_list(
-  one: ListNode | None, two: ListNode | None, n: int
-) -> bool:
+def compare_two_linked_list(one: ListNode | None, two: ListNode | None, n: int) -> bool:
   curr_one, curr_two = one, two
   if not curr_one and not curr_two:
     return True
@@ -21,10 +19,13 @@ def compare_two_linked_list(
   return True
 
 
-def compare_two_lists(
-  one: list, two: list, check_duplicates: bool = False
-) -> bool:
+def compare_two_lists(one: list, two: list, check_duplicates: bool = False) -> bool:
   if check_duplicates:
     return Counter(one) == Counter(two)  # duplicates matter
   else:
     return set(one) == set(two)  # duplicates do not matter
+
+
+def compare_two_lists_nested(one: [list], two: [list]) -> bool:
+  is_equal = Counter(map(tuple, one)) == Counter(map(tuple, two))
+  return is_equal

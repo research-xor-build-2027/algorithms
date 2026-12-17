@@ -3,6 +3,7 @@ import timeit
 from binary_search.ugly_number_three import nth_ugly_number
 from binary_search.find_minimum_rotated_sorted_array import find_min
 from hash_map.bulls_cows import get_hint
+from hash_map.non_decreasing_subsequence import find_sequence
 from hash_map.ransom_note import can_construct
 from heap.top_k_frequent_elements import top_k_frequent
 from linked_list.remove_nth_node import remove_nth_from_end
@@ -12,9 +13,9 @@ from stack.remove_k_digits import remove_k_digits
 from dynamic_programming.decode_ways import num_decodings
 
 try:
-  from ._general import ListNode, compare_two_linked_list, compare_two_lists
+  from ._general import ListNode, compare_two_linked_list, compare_two_lists, compare_two_lists_nested
 except ImportError:
-  from _general import ListNode, compare_two_linked_list, compare_two_lists
+  from _general import ListNode, compare_two_linked_list, compare_two_lists, compare_two_lists_nested
 
 
 def run_test_ugly_number_three():
@@ -36,6 +37,18 @@ def run_test_bulls_cows():
   assert get_hint("1123", "0111") == "1A1B"
   end_time = timeit.default_timer()
   print("The time took to run bulls_cows is", end_time - start_time)
+
+
+def run_non_decreasing_subsequence():
+  start_time = timeit.default_timer()
+  assert (
+    compare_two_lists_nested(
+      find_sequence([4, 6, 7, 7]), [[7, 7], [4, 6], [4, 7, 7], [6, 7], [6, 7, 7], [4, 6, 7], [4, 6, 7, 7], [4, 7]]
+    )
+    == True
+  )
+  end_time = timeit.default_timer()
+  print("The time took to run non_decreasing_subsequence is", end_time - start_time)
 
 
 def run_test_ransom_note():
@@ -70,20 +83,14 @@ def run_test_add_binary():
 
 def run_test_find_farmland():
   start_time = timeit.default_timer()
-  assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [
-    [0, 0, 0, 0],
-    [1, 1, 2, 2],
-  ]
+  assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [[0, 0, 0, 0], [1, 1, 2, 2]]
   end_time = timeit.default_timer()
   print("The time took to run find_farmland is", end_time - start_time)
 
 
 def run_test_remove_k_digits():
   start_time = timeit.default_timer()
-  assert (
-    remove_k_digits("120836125209383484562351250483275623", 9)
-    == "9383484562351250483275623"
-  )
+  assert remove_k_digits("120836125209383484562351250483275623", 9) == "9383484562351250483275623"
   end_time = timeit.default_timer()
   print("The time took to remove_k_digits is", end_time - start_time)
 
@@ -99,6 +106,7 @@ if __name__ == "__main__":
   run_test_ugly_number_three()
   run_test_find_min()
   run_test_bulls_cows()
+  run_non_decreasing_subsequence()
   run_test_ransom_note()
   run_test_remove_nth_node()
   run_test_top_k_frequent_element()

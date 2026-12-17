@@ -49,10 +49,7 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
 
 if __name__ == "__main__":
   assert top_k_frequent([1, 2, 3, 4, 5, 5], 1) == [5]
-  assert (
-    compare_two_lists(top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2), [4, 5])
-    == True
-  )
+  assert compare_two_lists(top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2), [4, 5]) == True
 
 
 """

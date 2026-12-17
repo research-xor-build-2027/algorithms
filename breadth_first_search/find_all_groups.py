@@ -48,11 +48,7 @@ def bfs(q: list[()], land: list[list[int]], visited: list[list[bool]]) -> tuple:
 
     for dir in directions:
       new_x, new_y = x + dir[0], y + dir[1]
-      if (
-        within_farm(new_x, new_y, len(land), len(land[0]))
-        and not visited[new_x][new_y]
-        and land[new_x][new_y] == 1
-      ):
+      if within_farm(new_x, new_y, len(land), len(land[0])) and not visited[new_x][new_y] and land[new_x][new_y] == 1:
         visited[new_x][new_y] = True
         q.append((new_x, new_y))
   return curr
@@ -73,10 +69,7 @@ def find_farmland(land: list[list[int]]) -> list[list[int]]:
 
 
 if __name__ == "__main__":
-  assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [
-    [0, 0, 0, 0],
-    [1, 1, 2, 2],
-  ]
+  assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [[0, 0, 0, 0], [1, 1, 2, 2]]
   assert find_farmland([[1, 1], [1, 1]]) == [[0, 0, 1, 1]]
   assert find_farmland([[0]]) == []
 

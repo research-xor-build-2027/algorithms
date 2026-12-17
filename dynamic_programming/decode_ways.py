@@ -50,9 +50,7 @@ s contains only digits and may contain leading zero(s).
 
 
 def num_decodings(s: str) -> int:
-  num_alpha = {
-    str(i): letter for i, letter in enumerate(string.ascii_uppercase, start=1)
-  }
+  num_alpha = {str(i): letter for i, letter in enumerate(string.ascii_uppercase, start=1)}
   array = [0 for _ in range(len(s))]
   if s[0] in num_alpha:
     array[0] = 1
