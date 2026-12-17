@@ -8,6 +8,7 @@ from hash_map.ransom_note import can_construct
 from heap.top_k_frequent_elements import top_k_frequent
 from linked_list.remove_nth_node import remove_nth_from_end
 from bit_manipulation.add_binary import add_binary
+from bit_manipulation.gray_code import gray_code
 from breadth_first_search.find_all_groups import find_farmland
 from stack.remove_k_digits import remove_k_digits
 from dynamic_programming.decode_ways import num_decodings
@@ -81,6 +82,13 @@ def run_test_add_binary():
   print("The time took to run add_binary is", end_time - start_time)
 
 
+def run_test_gray_code():
+  start_time = timeit.default_timer()
+  assert gray_code(2) == [0, 1, 3, 2]
+  end_time = timeit.default_timer()
+  print("The time took to run gray_code is", end_time - start_time)
+
+
 def run_test_find_farmland():
   start_time = timeit.default_timer()
   assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [[0, 0, 0, 0], [1, 1, 2, 2]]
@@ -111,6 +119,7 @@ if __name__ == "__main__":
   run_test_remove_nth_node()
   run_test_top_k_frequent_element()
   run_test_add_binary()
+  run_test_gray_code()
   run_test_find_farmland()
   run_test_remove_k_digits()
   run_test_decode_ways()
