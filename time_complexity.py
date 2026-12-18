@@ -10,6 +10,7 @@ from linked_list.remove_nth_node import remove_nth_from_end
 from bit_manipulation.add_binary import add_binary
 from bit_manipulation.gray_code import gray_code
 from breadth_first_search.find_all_groups import find_farmland
+from breadth_first_search.perfect_squares import num_squares
 from stack.remove_k_digits import remove_k_digits
 from dynamic_programming.decode_ways import num_decodings
 
@@ -96,6 +97,13 @@ def run_test_find_farmland():
   print("The time took to run find_farmland is", end_time - start_time)
 
 
+def run_test_num_squares():
+  start_time = timeit.default_timer()
+  assert num_squares(12) == 3
+  end_time = timeit.default_timer()
+  print("The time took to run num_squares is", end_time - start_time)
+
+
 def run_test_remove_k_digits():
   start_time = timeit.default_timer()
   assert remove_k_digits("120836125209383484562351250483275623", 9) == "9383484562351250483275623"
@@ -121,5 +129,6 @@ if __name__ == "__main__":
   run_test_add_binary()
   run_test_gray_code()
   run_test_find_farmland()
+  run_test_num_squares()
   run_test_remove_k_digits()
   run_test_decode_ways()
