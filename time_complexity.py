@@ -1,4 +1,9 @@
 import timeit
+import csv
+import pandas as pd
+import numpy as np
+import json
+
 
 from binary_search.ugly_number_three import nth_ugly_number
 from binary_search.find_minimum_rotated_sorted_array import find_min
@@ -20,9 +25,11 @@ except ImportError:
   from _general import ListNode, compare_two_linked_list, compare_two_lists, compare_two_lists_nested
 
 
-def run_test_ugly_number_three():
+def run_test_ugly_number_three(df: pd.DataFrame) -> None:
   start_time = timeit.default_timer()
-  assert nth_ugly_number(1000, 24, 120, 60) == 19992
+  for idx, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    assert nth_ugly_number(arr[0], arr[1], arr[2], arr[3]) == int(row["output"])
   end_time = timeit.default_timer()
   print("The time took to run nth_ugly_number is", end_time - start_time)
 
@@ -119,7 +126,8 @@ def run_test_decode_ways():
 
 
 if __name__ == "__main__":
-  run_test_ugly_number_three()
+  df = pd.read_csv("data.csv", names=["function", "input", "output"])
+  run_test_ugly_number_three(df[df["function"] == "nth_ugly_number"])
   run_test_find_min()
   run_test_bulls_cows()
   run_non_decreasing_subsequence()
