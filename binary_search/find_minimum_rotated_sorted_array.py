@@ -1,4 +1,7 @@
-"""153. Find Minimum in Rotated Sorted Array
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""153. Find Minimum in Rotated Sorted Array.
+
 Suppose an array of length n sorted in ascending order is rotated between 1 and n times. For example, the array nums = [0,1,2,4,5,6,7] might become:
 
 [4,5,6,7,0,1,2] if it was rotated 4 times.
@@ -30,12 +33,16 @@ Constraints:
 n == nums.length
 1 <= n <= 5000
 -5000 <= nums[i] <= 5000
-All the integers of nums are unique.
-nums is sorted and rotated between 1 and n times.
+All the integers of nums are unique. nums is sorted and rotated between 1 and n times.
 """
 
 
 def find_min(nums: list[int]) -> int:
+  """Find the minimum in rotated sorted array.
+
+  Returns:
+    The minimum.
+  """
   left, right = 0, len(nums) - 1
   while left < right:
     mid = (left + right) // 2
@@ -47,9 +54,12 @@ def find_min(nums: list[int]) -> int:
 
 
 if __name__ == "__main__":
-  assert find_min([3, 4, 5, 1, 2]) == 1
-  assert find_min([4, 5, 6, 7, 0, 1, 2]) == 0
-  assert find_min([11, 13, 15, 17]) == 11
+  expected_one = 1
+  assert find_min([3, 4, 5, 1, 2]) == expected_one
+  expected_two = 0
+  assert find_min([4, 5, 6, 7, 0, 1, 2]) == expected_two
+  expected_three = 11
+  assert find_min([11, 13, 15, 17]) == expected_three
 
 """
 Time complexity: O(logn)
