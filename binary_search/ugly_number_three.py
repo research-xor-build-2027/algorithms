@@ -1,7 +1,6 @@
-import math
+# Copyright (c) 2026 Greg Soh. All rights reserved.
 
-"""
-1201. Ugly Number III (Added Dec 12 2026)
+"""1201. Ugly Number III (Added Dec 12 2026).
 
 An ugly number is a positive integer that is divisible by a, b, or c. Given four integers n, a, b, and c, return the nth ugly number.
 
@@ -26,8 +25,15 @@ Constraints:
 It is guaranteed that the result will be in range [1, 2 * 109].
 """
 
+import math
+
 
 def nth_ugly_number(n: int, a: int, b: int, c: int) -> int:
+  """You are given four integers n, a, b, and c.
+
+  Returns:
+    nth ugly number.
+  """
   lcm_ab, lcm_ac, lcm_bc = math.lcm(a, b), math.lcm(a, c), math.lcm(c, b)
   lcm_abc = math.lcm(lcm_ab, c)
 
@@ -46,10 +52,14 @@ def nth_ugly_number(n: int, a: int, b: int, c: int) -> int:
 
 
 if __name__ == "__main__":
-  assert nth_ugly_number(3, 2, 3, 5) == 4
-  assert nth_ugly_number(4, 2, 3, 4) == 6
-  assert nth_ugly_number(5, 2, 11, 13) == 10
-  assert nth_ugly_number(1000, 24, 120, 60) == 19992
+  expected_one = 4
+  assert nth_ugly_number(3, 2, 3, 5) == expected_one
+  expected_two = 6
+  assert nth_ugly_number(4, 2, 3, 4) == expected_two
+  expected_three = 10
+  assert nth_ugly_number(5, 2, 11, 13) == expected_three
+  expected_four = 19992
+  assert nth_ugly_number(1000, 24, 120, 60) == expected_four
 
 """
 Let V=2*10**9 be the upper bound of the binary search, and let C=max(a,b,c), where a, b, and c are the given divisors.
