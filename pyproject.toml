@@ -21,6 +21,7 @@ select = ["ALL"]
 
 # Ignore only rules that directly conflict with `ruff format`
 ignore = [
+    "S101",
     "COM812", # Missing trailing comma (conflicts with formatter)
     "COM819", # Prohibited trailing comma
     "D206",   # Indent with spaces (handled by formatter)
@@ -36,6 +37,7 @@ ignore = [
     "Q002",   # Bad quotes docstring
     "Q003",   # Avoidable escaped quote
     "W191",   # Tab indentation
+    "D205"    # One-blank-line-after-summary
 ]
 
 [tool.ruff.lint.isort]
