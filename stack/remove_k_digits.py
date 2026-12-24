@@ -1,5 +1,6 @@
-"""
-402. Remove K Digits
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""402. Remove K Digits.
 
 Given string num representing a non-negative integer num, and an integer k, return the smallest possible integer after removing k digits from num.
 
@@ -28,6 +29,7 @@ num does not have any leading zeros except for the zero itself.
 
 
 def remove_k_digits(num: str, k: int) -> str:
+  """Return the smallest number left after removing k digits from num."""
   if k == len(num):
     return "0"
   stack = []
@@ -38,7 +40,7 @@ def remove_k_digits(num: str, k: int) -> str:
     stack.append(char)
   stack = stack[:-k] if k else stack
   result = "".join(stack).lstrip("0")
-  return result if result else "0"
+  return result or "0"
 
 
 if __name__ == "__main__":

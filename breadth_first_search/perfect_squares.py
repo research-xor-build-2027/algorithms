@@ -1,5 +1,7 @@
-"""
-279. Perfect Squares
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""279. Perfect Squares.
+
 Given an integer n, return the least number of perfect square numbers that sum to n.
 
 A perfect square is an integer that is the square of an integer; in other words, it is the product of some integer with itself. For example, 1, 4, 9, and 16 are perfect squares while 3 and 11 are not.
@@ -21,8 +23,9 @@ Constraints:
 
 
 def num_squares(n: int) -> int:
+  """Return the least number of perfect squares that sum to n."""
   min_number = 0
-  queue = set([n])
+  queue = {n}
   while queue:
     min_number += 1
     queue_copy = queue.copy()
@@ -31,18 +34,21 @@ def num_squares(n: int) -> int:
         square_element = element**2
         if remainder == square_element:
           return min_number
-        elif remainder < square_element:
+        if remainder < square_element:
           break
-        else:
-          queue.add(remainder - square_element)
+        queue.add(remainder - square_element)
   return min_number
 
 
 if __name__ == "__main__":
-  assert num_squares(12) == 3
-  assert num_squares(26) == 2
-  assert num_squares(50) == 2
-  assert num_squares(54) == 3
+  expected_one = 3
+  assert num_squares(12) == expected_one
+  expected_two = 2
+  assert num_squares(26) == expected_two
+  expected_three = 2
+  assert num_squares(50) == expected_three
+  expected_four = 3
+  assert num_squares(54) == expected_four
 """
 def isSquare(self, n: int) -> bool:
     sq = int(math.sqrt(n))

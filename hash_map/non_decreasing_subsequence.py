@@ -1,10 +1,7 @@
-import os
-import sys
+# Copyright (c) 2026 Greg Soh. All rights reserved.
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from _general import compare_two_lists_nested
+"""491. Non-decreasing Subsequences.
 
-""" 491. Non-decreasing Subsequences
 Given an integer array nums, return all the different possible non-decreasing subsequences of the given array with at least two elements. You may return the answer in any order.
 
 
@@ -15,53 +12,54 @@ Output: [[4,6],[4,6,7],[4,6,7,7],[4,7],[4,7,7],[6,7],[6,7,7],[7,7]]
 Example 2:
 Input: nums = [4,4,3,2,1]
 Output: [[4,4]]
- 
+
 Constraints:
 1 <= nums.length <= 15
 -100 <= nums[i] <= 100
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from _general import compare_two_lists_nested
+
 
 def find_sequence(nums: list[int]) -> list[list[int]]:
+  """Return all non-decreasing subsequences of nums with at least two elements."""
   dictionary, result = {}, [[]]
   for num in nums:
-    start = dictionary[num] if num in dictionary else 0
+    start = dictionary.get(num, 0)
     dictionary[num] = len(result)
     result += [result[idx] + [num] for idx in range(start, len(result)) if not result[idx] or num >= result[idx][-1]]
   return [element for element in result if len(element) > 1]
 
 
 if __name__ == "__main__":
-  assert (
-    compare_two_lists_nested(
-      find_sequence([4, 6, 7, 7]), [[7, 7], [4, 6], [4, 7, 7], [6, 7], [6, 7, 7], [4, 6, 7], [4, 6, 7, 7], [4, 7]]
-    )
-    == True
+  assert compare_two_lists_nested(
+    find_sequence([4, 6, 7, 7]), [[7, 7], [4, 6], [4, 7, 7], [6, 7], [6, 7, 7], [4, 6, 7], [4, 6, 7, 7], [4, 7]]
   )
-  assert compare_two_lists_nested(find_sequence([4, 4, 3, 2, 1]), [[4, 4]]) == True
-  assert (
-    compare_two_lists_nested(
-      find_sequence([4, 5, 23, 2, 4, 43]),
-      [
-        [4, 5],
-        [4, 23],
-        [5, 23],
-        [4, 5, 23],
-        [4, 4],
-        [2, 4],
-        [4, 43],
-        [5, 43],
-        [4, 5, 43],
-        [23, 43],
-        [4, 23, 43],
-        [5, 23, 43],
-        [4, 5, 23, 43],
-        [2, 43],
-        [4, 4, 43],
-        [2, 4, 43],
-      ],
-    )
-    == True
+  assert compare_two_lists_nested(find_sequence([4, 4, 3, 2, 1]), [[4, 4]])
+  assert compare_two_lists_nested(
+    find_sequence([4, 5, 23, 2, 4, 43]),
+    [
+      [4, 5],
+      [4, 23],
+      [5, 23],
+      [4, 5, 23],
+      [4, 4],
+      [2, 4],
+      [4, 43],
+      [5, 43],
+      [4, 5, 43],
+      [23, 43],
+      [4, 23, 43],
+      [5, 23, 43],
+      [4, 5, 23, 43],
+      [2, 43],
+      [4, 4, 43],
+      [2, 4, 43],
+    ],
   )
 
 """

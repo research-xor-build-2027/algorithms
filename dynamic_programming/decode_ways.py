@@ -1,7 +1,7 @@
-import string
+# Copyright (c) 2026 Greg Soh. All rights reserved.
 
-"""
-91. Decode Ways
+"""91. Decode Ways.
+
 You have intercepted a secret message encoded as a string of numbers. The message is decoded via the following mapping:
 
 "1" -> 'A'
@@ -48,8 +48,11 @@ Constraints:
 s contains only digits and may contain leading zero(s).
 """
 
+import string
+
 
 def num_decodings(s: str) -> int:
+  """Return the number of ways to decode the digit string s."""
   num_alpha = {str(i): letter for i, letter in enumerate(string.ascii_uppercase, start=1)}
   array = [0 for _ in range(len(s))]
   if s[0] in num_alpha:
@@ -63,7 +66,8 @@ def num_decodings(s: str) -> int:
 
 
 if __name__ == "__main__":
-  assert num_decodings("226") == 3
+  expected_one = 3
+  assert num_decodings("226") == expected_one
 
 """
 Time Complexity: O(N), where N is length of the string. We iterate the length of dp array which is N+1.

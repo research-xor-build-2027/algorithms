@@ -1,5 +1,7 @@
-"""
-383. Ransom Note (Added Dec 15 2026)
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""383. Ransom Note (Added Dec 15 2026).
+
 Given two strings ransomNote and magazine, return true if ransomNote can be constructed by using the letters from magazine and false otherwise.
 
 Each letter in magazine can only be used once in ransomNote.
@@ -24,9 +26,10 @@ ransomNote and magazine consist of lowercase English letters.
 """
 
 
-def can_construct(ransomNote: str, magazine: str) -> bool:
+def can_construct(ransom_note: str, magazine: str) -> bool:
+  """Return whether ransom_note can be built from the letters in magazine."""
   counter = {}
-  for char in ransomNote:
+  for char in ransom_note:
     counter[char] = counter[char] + 1 if char in counter else 1
   for key, values in counter.items():
     if key not in magazine or (key in magazine and values > magazine.count(key)):
@@ -35,8 +38,8 @@ def can_construct(ransomNote: str, magazine: str) -> bool:
 
 
 if __name__ == "__main__":
-  assert can_construct("a", "b") == False
-  assert can_construct("aa", "ab") == False
-  assert can_construct("aa", "aab") == True
-  assert can_construct("abcdefghijkabcdefghijk", "abcdefghijkabcdefghijkabc") == True
-  assert can_construct("abcdefghijkabcdefgh", "abcdefghijkabcdefg") == False
+  assert not can_construct("a", "b")
+  assert not can_construct("aa", "ab")
+  assert can_construct("aa", "aab")
+  assert can_construct("abcdefghijkabcdefghijk", "abcdefghijkabcdefghijkabc")
+  assert not can_construct("abcdefghijkabcdefgh", "abcdefghijkabcdefg")

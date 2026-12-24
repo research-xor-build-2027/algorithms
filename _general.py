@@ -1,13 +1,21 @@
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""Shared helpers used by the algorithm tests."""
+
 from collections import Counter
 
 
 class ListNode:
-  def __init__(self, val=0, next=None):
+  """Singly linked list node."""
+
+  def __init__(self, val: int = 0, next_node: "ListNode | None" = None) -> None:
+    """Create a node holding val that points to next_node."""
     self.val = val
-    self.next = next
+    self.next = next_node
 
 
 def compare_two_linked_list(one: ListNode | None, two: ListNode | None, n: int) -> bool:
+  """Return whether the first n nodes of two linked lists hold equal values."""
   curr_one, curr_two = one, two
   if not curr_one and not curr_two:
     return True
@@ -19,13 +27,13 @@ def compare_two_linked_list(one: ListNode | None, two: ListNode | None, n: int) 
   return True
 
 
-def compare_two_lists(one: list, two: list, check_duplicates: bool = False) -> bool:
+def compare_two_lists(one: list, two: list, *, check_duplicates: bool = False) -> bool:
+  """Return whether two lists hold the same elements, ignoring order."""
   if check_duplicates:
     return Counter(one) == Counter(two)  # duplicates matter
-  else:
-    return set(one) == set(two)  # duplicates do not matter
+  return set(one) == set(two)  # duplicates do not matter
 
 
 def compare_two_lists_nested(one: [list], two: [list]) -> bool:
-  is_equal = Counter(map(tuple, one)) == Counter(map(tuple, two))
-  return is_equal
+  """Return whether two lists of lists hold the same inner lists, ignoring order."""
+  return Counter(map(tuple, one)) == Counter(map(tuple, two))
