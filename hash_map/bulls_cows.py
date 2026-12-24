@@ -1,5 +1,7 @@
-"""
-299. Bulls and Cows (Added Dec 15 2026)
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""299. Bulls and Cows (Added Dec 15 2026).
+
 You are playing the Bulls and Cows game with your friend.
 
 You write down a secret number and ask your friend to guess what the number is. When your friend makes a guess, you provide a hint with the following info:
@@ -38,7 +40,8 @@ secret and guess consist of digits only.
 
 
 def get_hint(secret: str, guess: str) -> str:
-  bulls = sum(a == b for a, b in zip(secret, guess))
+  """Return the bulls-and-cows hint for guess against secret."""
+  bulls = sum(a == b for a, b in zip(secret, guess, strict=True))
   total_count = sum(min(secret.count(x), guess.count(x)) for x in set(secret))
   cows = total_count - bulls
   return f"{bulls}A{cows}B"

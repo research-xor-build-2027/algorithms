@@ -1,13 +1,7 @@
-from heapq import heappop, heappush
+# Copyright (c) 2026 Greg Soh. All rights reserved.
 
-import os
-import sys
+"""347. Top K Frequent Elements.
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from _general import compare_two_lists
-
-"""
-347. Top K Frequent Elements
 Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.
 
 Example 1:
@@ -27,12 +21,21 @@ Constraints:
 -104 <= nums[i] <= 104
 k is in the range [1, the number of unique elements in the array].
 It is guaranteed that the answer is unique.
- 
+
 Follow up: Your algorithm's time complexity must be better than O(n log n), where n is the array's size.
 """
 
+import sys
+from heapq import heappop
+from heapq import heappush
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from _general import compare_two_lists
+
 
 def top_k_frequent(nums: list[int], k: int) -> list[int]:
+  """Return the k most frequent elements of nums."""
   counter = {}
   for num in nums:
     counter[num] = counter[num] + 1 if num in counter else 1
@@ -49,7 +52,7 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
 
 if __name__ == "__main__":
   assert top_k_frequent([1, 2, 3, 4, 5, 5], 1) == [5]
-  assert compare_two_lists(top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2), [4, 5]) == True
+  assert compare_two_lists(top_k_frequent([1, 2, 3, 4, 4, 5, 5, 5], 2), [4, 5])
 
 
 """

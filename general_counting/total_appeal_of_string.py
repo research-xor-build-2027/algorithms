@@ -43,9 +43,9 @@ def appeal_sum(s: str) -> int:
   last = [-1] * 26
   answer = 0
   for idx in range(len(s)):
-      char = ord(s[idx]) - ord("a")
-      answer += (idx - last[char]) * (len(s) - idx)
-      last[char] = idx
+    char = ord(s[idx]) - ord("a")
+    answer += (idx - last[char]) * (len(s) - idx)
+    last[char] = idx
   return answer
 
 

@@ -1,4 +1,7 @@
-"""67. Add Binary
+# Copyright (c) 2026 Greg Soh. All rights reserved.
+
+"""67. Add Binary.
+
 Given two binary strings a and b, return their sum as a binary string.
 
 Example 1:
@@ -17,6 +20,7 @@ Each string does not contain leading zeros except for the zero itself.
 
 
 def add_binary(a: str, b: str) -> str:
+  """Return the sum of two binary strings using digit-by-digit addition."""
   a_reverse, b_reverse = a[::-1], b[::-1]
   longer, shorter = a_reverse, b_reverse
   if len(b) > len(a):
@@ -31,12 +35,13 @@ def add_binary(a: str, b: str) -> str:
 
 
 def add_binary_alternative(a: str, b: str) -> str:
+  """Return the sum of two binary strings using bitwise operations."""
   x, y = int(a, 2), int(b, 2)
   while y:
     answer = x ^ y
     carry = (x & y) << 1
     x, y = answer, carry
-  return bin(x)[2:]
+  return f"{x:b}"
 
 
 if __name__ == "__main__":
@@ -47,7 +52,7 @@ if __name__ == "__main__":
 
 """
 Complexity Analysis
-For the first solution: 
+For the first solution:
 Time complexity: O(max(N,M)), where N and M are lengths of the input strings a and b.
 Space complexity: O(max(N,M)) to keep the answer.
 

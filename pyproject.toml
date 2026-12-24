@@ -21,24 +21,28 @@ select = ["ALL"]
 
 # Ignore only rules that directly conflict with `ruff format`
 ignore = [
-    "S101",
-    "COM812", # Missing trailing comma (conflicts with formatter)
-    "COM819", # Prohibited trailing comma
-    "D206",   # Indent with spaces (handled by formatter)
-    "D300",   # Use triple double quotes (handled by formatter)
-    "E111",   # Indentation is not a multiple of four
-    "E114",   # Indentation is not a multiple of four (comment)
-    "E117",   # Over-indented
-    "E501",   # Line too long (let the formatter handle wrapping)
-    "ISC001", # Implicit string concatenation (conflicts with formatter)
-    "ISC002", # Multiline implicit string concatenation
-    "Q000",   # Bad quotes inline string
-    "Q001",   # Bad quotes multiline string
-    "Q002",   # Bad quotes docstring
-    "Q003",   # Avoidable escaped quote
-    "W191",   # Tab indentation
-    "D205"    # One-blank-line-after-summary
+    "assert",
+    "missing-trailing-comma", # Missing trailing comma (conflicts with formatter)
+    "prohibited-trailing-comma", # Prohibited trailing comma
+    "docstring-tab-indentation",   # Indent with spaces (handled by formatter)
+    "triple-single-quotes",   # Use triple double quotes (handled by formatter)
+    "indentation-with-invalid-multiple",   # Indentation is not a multiple of four
+    "indentation-with-invalid-multiple-comment",   # Indentation is not a multiple of four (comment)
+    "over-indented",   # Over-indented
+    "line-too-long",   # Line too long (let the formatter handle wrapping)
+    "single-line-implicit-string-concatenation", # Implicit string concatenation (conflicts with formatter)
+    "multi-line-implicit-string-concatenation", # Multiline implicit string concatenation
+    "bad-quotes-inline-string",   # Bad quotes inline string
+    "bad-quotes-multiline-string",   # Bad quotes multiline string
+    "bad-quotes-docstring",   # Bad quotes docstring
+    "avoidable-escaped-quote",   # Avoidable escaped quote
+    "tab-indentation",   # Tab indentation
+    "missing-blank-line-after-summary",    # One-blank-line-after-summary
+    "import-private-name", # `_general` is a repo-internal helper module shared by every folder
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"time_complexity.py" = ["print"] # Printing timings is the purpose of this script
 
 [tool.ruff.lint.isort]
 # Required when skip-magic-trailing-comma = true
