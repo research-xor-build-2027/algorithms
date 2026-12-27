@@ -37,7 +37,7 @@ All the integers of nums are unique. nums is sorted and rotated between 1 and n 
 """
 
 
-def find_min(nums: list[int]) -> int:
+def find_min_rotated_sorted_array(nums: list[int]) -> int:
   """Find the minimum in rotated sorted array.
 
   Returns:
@@ -55,11 +55,11 @@ def find_min(nums: list[int]) -> int:
 
 if __name__ == "__main__":
   expected_one = 1
-  assert find_min([3, 4, 5, 1, 2]) == expected_one
+  assert find_min_rotated_sorted_array([3, 4, 5, 1, 2]) == expected_one
   expected_two = 0
-  assert find_min([4, 5, 6, 7, 0, 1, 2]) == expected_two
+  assert find_min_rotated_sorted_array([4, 5, 6, 7, 0, 1, 2]) == expected_two
   expected_three = 11
-  assert find_min([11, 13, 15, 17]) == expected_three
+  assert find_min_rotated_sorted_array([11, 13, 15, 17]) == expected_three
 
 """
 Time complexity: O(logn)
