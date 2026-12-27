@@ -9,8 +9,9 @@ import numpy as np
 import pandas as pd
 
 from _general import ListNode
+from _general import compare_two_lists
 from _general import compare_two_lists_nested
-from binary_search.find_minimum_rotated_sorted_array import find_min
+from binary_search.find_minimum_rotated_sorted_array import find_min_rotated_sorted_array
 from binary_search.ugly_number_three import nth_ugly_number
 from bit_manipulation.add_binary import add_binary
 from bit_manipulation.gray_code import gray_code
@@ -25,6 +26,16 @@ from linked_list.remove_nth_node import remove_nth_from_end
 from stack.remove_k_digits import remove_k_digits
 
 
+def run_test_find_min_rotated_sorted_array(df: pd.DataFrame) -> None:
+  """Time run_test_find_min_rotated_sorted_array on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    assert find_min_rotated_sorted_array(arr) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to run find_min_rotated_sorted_array is", end_time - start_time)
+
+
 def run_test_ugly_number_three(df: pd.DataFrame) -> None:
   """Time ugly_number_three on a sample input."""
   start_time = timeit.default_timer()
@@ -35,13 +46,25 @@ def run_test_ugly_number_three(df: pd.DataFrame) -> None:
   print("The time took to run nth_ugly_number is", end_time - start_time)
 
 
-def run_test_find_min() -> None:
-  """Time find_min on a sample input."""
+def run_test_add_binary(df: pd.DataFrame) -> None:
+  """Time add_binary on a sample input."""
   start_time = timeit.default_timer()
-  expected = 11
-  assert find_min([11, 13, 15, 17]) == expected
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=object)
+    assert add_binary(str(arr[0]), str(arr[1])) == str(row["output"])
   end_time = timeit.default_timer()
-  print("The time took to run find_min is", end_time - start_time)
+  print("The time took to run add_binary is", end_time - start_time)
+
+
+def run_test_gray_code(df: pd.DataFrame) -> None:
+  """Time gray_code on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = int(row["input"])
+    output = np.array(json.loads(row["output"]), dtype=int)
+    assert compare_two_lists(gray_code(arr), output)
+  end_time = timeit.default_timer()
+  print("The time took to run gray_code is", end_time - start_time)
 
 
 def run_test_bulls_cows() -> None:
@@ -88,22 +111,6 @@ def run_test_remove_nth_node() -> None:
   print("The time took to run remove_nth_node is", end_time - start_time)
 
 
-def run_test_add_binary() -> None:
-  """Time add_binary on a sample input."""
-  start_time = timeit.default_timer()
-  assert add_binary("1010", "1011") == "10101"
-  end_time = timeit.default_timer()
-  print("The time took to run add_binary is", end_time - start_time)
-
-
-def run_test_gray_code() -> None:
-  """Time gray_code on a sample input."""
-  start_time = timeit.default_timer()
-  assert gray_code(2) == [0, 1, 3, 2]
-  end_time = timeit.default_timer()
-  print("The time took to run gray_code is", end_time - start_time)
-
-
 def run_test_find_farmland() -> None:
   """Time find_farmland on a sample input."""
   start_time = timeit.default_timer()
@@ -140,15 +147,18 @@ def run_test_decode_ways() -> None:
 
 if __name__ == "__main__":
   df = pd.read_csv("data.csv", names=["function", "input", "output"])
+  # binary_search
+  run_test_find_min_rotated_sorted_array(df[df["function"] == "find_min_rotated_sorted_array"])
   run_test_ugly_number_three(df[df["function"] == "nth_ugly_number"])
-  run_test_find_min()
+  # bit_manipulation
+  run_test_add_binary(df[df["function"] == "add_binary"])
+  run_test_gray_code(df[df["function"] == "gray_code"])
+
   run_test_bulls_cows()
   run_non_decreasing_subsequence()
   run_test_ransom_note()
   run_test_remove_nth_node()
   run_test_top_k_frequent_element()
-  run_test_add_binary()
-  run_test_gray_code()
   run_test_find_farmland()
   run_test_num_squares()
   run_test_remove_k_digits()
