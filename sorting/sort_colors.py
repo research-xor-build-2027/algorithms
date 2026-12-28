@@ -49,9 +49,11 @@ def sort_colors(nums: list[int]) -> None:
 
 if __name__ == "__main__":
   nums_one = [0, 1, 2, 2, 1, 0]
-  assert sort_colors(nums_one) == [0, 0, 1, 1, 2, 2]
+  sort_colors(nums_one)
+  assert nums_one == [0, 0, 1, 1, 2, 2]
   nums_two = [0, 0, 1, 1, 1, 2, 2, 0]
-  assert sort_colors(nums_two) == [0, 0, 0, 1, 1, 1, 2, 2]
+  sort_colors(nums_two)
+  assert nums_two == [0, 0, 0, 1, 1, 1, 2, 2]
 '''
 Time complexity : O(N) since it's one pass along the array of length N.
 

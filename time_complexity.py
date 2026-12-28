@@ -8,9 +8,10 @@ import timeit
 import numpy as np
 import pandas as pd
 
-from _general import ListNode
+from _general import compare_two_linked_list
 from _general import compare_two_lists
 from _general import compare_two_lists_nested
+from _general import python_list_to_linked_list
 from binary_search.find_minimum_rotated_sorted_array import find_min_rotated_sorted_array
 from binary_search.ugly_number_three import nth_ugly_number
 from bit_manipulation.add_binary import add_binary
@@ -24,6 +25,10 @@ from hash_map.non_decreasing_subsequence import find_sequence
 from hash_map.ransom_note import can_construct
 from heap.top_k_frequent_elements import top_k_frequent
 from linked_list.remove_nth_node import remove_nth_from_end
+from list_array.move_zeros import move_zeroes
+from sorting.sort_colors import sort_colors
+from sorting.wiggle_sort import wiggle_sort
+from sorting.wiggle_sort import check_wiggle_sort
 from stack.remove_k_digits import remove_k_digits
 
 
@@ -106,54 +111,101 @@ def run_test_appeal_sum(df: pd.DataFrame) -> None:
   print("The time took to run appeal_sum is", end_time - start_time)
 
 
-def run_test_bulls_cows() -> None:
+def run_test_bulls_cows(df: pd.DataFrame) -> None:
   """Time bulls_cows on a sample input."""
   start_time = timeit.default_timer()
-  assert get_hint("1123", "0111") == "1A1B"
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    assert get_hint(str(arr[0]), str(arr[1])) == str(row["output"])
   end_time = timeit.default_timer()
   print("The time took to run bulls_cows is", end_time - start_time)
 
 
-def run_non_decreasing_subsequence() -> None:
+def run_test_non_decreasing_subsequence(df: pd.DataFrame) -> None:
   """Time non_decreasing_subsequence on a sample input."""
   start_time = timeit.default_timer()
-  assert compare_two_lists_nested(
-    find_sequence([4, 6, 7, 7]), [[7, 7], [4, 6], [4, 7, 7], [6, 7], [6, 7, 7], [4, 6, 7], [4, 6, 7, 7], [4, 7]]
-  )
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    output = np.array(json.loads(row["output"]), dtype=object)
+    assert compare_two_lists_nested(
+      find_sequence(arr), list(output)
+    )
   end_time = timeit.default_timer()
   print("The time took to run non_decreasing_subsequence is", end_time - start_time)
 
 
-def run_test_ransom_note() -> None:
+def run_test_ransom_note(df: pd.DataFrame) -> None:
   """Time ransom_note on a sample input."""
   start_time = timeit.default_timer()
-  assert not can_construct("abcdefghijkabcdefgh", "abcdefghijkabcdefg")
+  df["output"] = df["output"].map({"True": True, "False": False})
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=str)
+    assert can_construct(arr[0], arr[1]) == row["output"]
   end_time = timeit.default_timer()
   print("The time took to run ransom_note is", end_time - start_time)
 
 
-def run_test_top_k_frequent_element() -> None:
+def run_test_top_k_frequent_element(df: pd.DataFrame) -> None:
   """Time top_k_frequent_element on a sample input."""
   start_time = timeit.default_timer()
-  assert top_k_frequent([1, 2, 1, 2, 1, 2, 3, 1, 3, 2], 2) == [1, 2]
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    output = np.array(json.loads(row["output"]), dtype=int)
+    assert compare_two_lists(top_k_frequent(arr[:-1], arr[-1]), output)
   end_time = timeit.default_timer()
   print("The time took to run top_k_frequent_element is", end_time - start_time)
 
 
-def run_test_remove_nth_node() -> None:
+def run_test_remove_nth_node(df: pd.DataFrame) -> None:
   """Time remove_nth_node on a sample input."""
   start_time = timeit.default_timer()
-  example_two = ListNode(2)
-  example_two_result = None
-  assert remove_nth_from_end(example_two, 1) == example_two_result
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    output = np.array(json.loads(row["output"]), dtype=int)
+    assert compare_two_linked_list(remove_nth_from_end(python_list_to_linked_list(arr[:-1]), int(arr[-1])), python_list_to_linked_list(output), len(output))
   end_time = timeit.default_timer()
   print("The time took to run remove_nth_node is", end_time - start_time)
 
 
-def run_test_remove_k_digits() -> None:
+def run_test_move_zeroes(df: pd.DataFrame) -> None:
+  """Time remove_zeroes on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = json.loads(row["input"])
+    output = json.loads(row["output"])
+    move_zeroes(arr)
+    assert arr == output
+  end_time = timeit.default_timer()
+  print("The time took to move_zeroes is", end_time - start_time)
+
+def run_test_sort_colors(df: pd.DataFrame) -> None:
+  """Time sort_colors on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = json.loads(row["input"])
+    output = json.loads(row["output"])
+    sort_colors(arr)
+    assert arr == output
+  end_time = timeit.default_timer()
+  print("The time took to sort_colors is", end_time - start_time)
+
+def run_test_wiggle_sort(df: pd.DataFrame) -> None:
+  """Time wiggle_sort on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = json.loads(row["input"])
+    wiggle_sort(arr)
+    assert check_wiggle_sort(arr)
+  end_time = timeit.default_timer()
+  print("The time took to wiggle_sort is", end_time - start_time)
+
+
+def run_test_remove_k_digits(df: pd.DataFrame) -> None:
   """Time remove_k_digits on a sample input."""
   start_time = timeit.default_timer()
-  assert remove_k_digits("120836125209383484562351250483275623", 9) == "9383484562351250483275623"
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    assert remove_k_digits(str(arr[0]), arr[1]) == str(row["output"])
   end_time = timeit.default_timer()
   print("The time took to remove_k_digits is", end_time - start_time)
 
@@ -167,17 +219,24 @@ if __name__ == "__main__":
   run_test_add_binary(df[df["function"] == "add_binary"])
   run_test_gray_code(df[df["function"] == "gray_code"])
   # breadth_first_search
-  run_test_find_farmland(df[df["function"] == "find_farmland"])
+  run_test_find_farmland(df[df["function"] == "findFarmland"])
   run_test_num_squares(df[df["function"] == "num_squares"])
   # dynamic_programming
   run_test_decode_ways(df[df["function"] == "num_decodings"])
-
   # general counting
   run_test_appeal_sum(df[df["function"] == "appeal_sum"])
-
-  run_test_bulls_cows()
-  run_non_decreasing_subsequence()
-  run_test_ransom_note()
-  run_test_remove_nth_node()
-  run_test_top_k_frequent_element()
-  run_test_remove_k_digits()
+  # hashmap
+  run_test_bulls_cows(df[df["function"] == "bulls_and_cows"])
+  run_test_non_decreasing_subsequence(df[df["function"] == "non_decreasing_subsequence"])
+  run_test_ransom_note(df[df["function"] == "ransom_note"])
+  # heap
+  run_test_top_k_frequent_element(df[df["function"] == "top_k_frequent"])
+  # linked_list
+  run_test_remove_nth_node(df[df["function"] == "remove_nth_from_end"])
+  # list
+  run_test_move_zeroes(df[df["function"] == "move_zeroes"])
+  # sorting
+  run_test_sort_colors(df[df["function"] == "sorting_algo_one"])
+  run_test_wiggle_sort(df[df["function"] == "wiggle_sort"])
+  # stack
+  run_test_remove_k_digits(df[df["function"] == "remove_k_digits"])

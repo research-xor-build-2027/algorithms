@@ -14,6 +14,21 @@ class ListNode:
     self.next = next_node
 
 
+def python_list_to_linked_list(arr: list[int]) -> ListNode | None:
+  """Create a LinkedList from array.
+
+  Returns:
+  Start of the LinkedList
+  """
+  start = ListNode()
+  current = start
+
+  for val in arr:
+    current.next = ListNode(val)
+    current = current.next
+  return start.next
+
+
 def compare_two_linked_list(one: ListNode | None, two: ListNode | None, n: int) -> bool:
   """Return whether the first n nodes of two linked lists hold equal values."""
   curr_one, curr_two = one, two
