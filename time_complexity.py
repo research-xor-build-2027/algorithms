@@ -18,6 +18,7 @@ from bit_manipulation.gray_code import gray_code
 from breadth_first_search.find_all_groups import find_farmland
 from breadth_first_search.perfect_squares import num_squares
 from dynamic_programming.decode_ways import num_decodings
+from general_counting.total_appeal_of_string import appeal_sum
 from hash_map.bulls_cows import get_hint
 from hash_map.non_decreasing_subsequence import find_sequence
 from hash_map.ransom_note import can_construct
@@ -96,6 +97,15 @@ def run_test_decode_ways(df: pd.DataFrame) -> None:
   print("The time took to decode_ways is", end_time - start_time)
 
 
+def run_test_appeal_sum(df: pd.DataFrame) -> None:
+  """Time appeal_sum on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    assert appeal_sum(str(row["input"])) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to run appeal_sum is", end_time - start_time)
+
+
 def run_test_bulls_cows() -> None:
   """Time bulls_cows on a sample input."""
   start_time = timeit.default_timer()
@@ -161,6 +171,9 @@ if __name__ == "__main__":
   run_test_num_squares(df[df["function"] == "num_squares"])
   # dynamic_programming
   run_test_decode_ways(df[df["function"] == "num_decodings"])
+
+  # general counting
+  run_test_appeal_sum(df[df["function"] == "appeal_sum"])
 
   run_test_bulls_cows()
   run_non_decreasing_subsequence()
