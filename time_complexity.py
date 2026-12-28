@@ -67,6 +67,35 @@ def run_test_gray_code(df: pd.DataFrame) -> None:
   print("The time took to run gray_code is", end_time - start_time)
 
 
+def run_test_find_farmland(df: pd.DataFrame) -> None:
+  """Time find_farmland on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    output = np.array(json.loads(row["output"]), dtype=int)
+    assert np.array_equal(np.array(find_farmland(arr)), output)
+  end_time = timeit.default_timer()
+  print("The time took to run find_farmland is", end_time - start_time)
+
+
+def run_test_num_squares(df: pd.DataFrame) -> None:
+  """Time num_squares on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    assert num_squares(int(row["input"])) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to run num_squares is", end_time - start_time)
+
+
+def run_test_decode_ways(df: pd.DataFrame) -> None:
+  """Time decode_ways on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    assert num_decodings(str(row["input"])) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to decode_ways is", end_time - start_time)
+
+
 def run_test_bulls_cows() -> None:
   """Time bulls_cows on a sample input."""
   start_time = timeit.default_timer()
@@ -111,38 +140,12 @@ def run_test_remove_nth_node() -> None:
   print("The time took to run remove_nth_node is", end_time - start_time)
 
 
-def run_test_find_farmland() -> None:
-  """Time find_farmland on a sample input."""
-  start_time = timeit.default_timer()
-  assert find_farmland([[1, 0, 0], [0, 1, 1], [0, 1, 1]]) == [[0, 0, 0, 0], [1, 1, 2, 2]]
-  end_time = timeit.default_timer()
-  print("The time took to run find_farmland is", end_time - start_time)
-
-
-def run_test_num_squares() -> None:
-  """Time num_squares on a sample input."""
-  start_time = timeit.default_timer()
-  expected = 3
-  assert num_squares(12) == expected
-  end_time = timeit.default_timer()
-  print("The time took to run num_squares is", end_time - start_time)
-
-
 def run_test_remove_k_digits() -> None:
   """Time remove_k_digits on a sample input."""
   start_time = timeit.default_timer()
   assert remove_k_digits("120836125209383484562351250483275623", 9) == "9383484562351250483275623"
   end_time = timeit.default_timer()
   print("The time took to remove_k_digits is", end_time - start_time)
-
-
-def run_test_decode_ways() -> None:
-  """Time decode_ways on a sample input."""
-  start_time = timeit.default_timer()
-  expected = 3
-  assert num_decodings("226") == expected
-  end_time = timeit.default_timer()
-  print("The time took to decode_ways is", end_time - start_time)
 
 
 if __name__ == "__main__":
@@ -153,13 +156,15 @@ if __name__ == "__main__":
   # bit_manipulation
   run_test_add_binary(df[df["function"] == "add_binary"])
   run_test_gray_code(df[df["function"] == "gray_code"])
+  # breadth_first_search
+  run_test_find_farmland(df[df["function"] == "find_farmland"])
+  run_test_num_squares(df[df["function"] == "num_squares"])
+  # dynamic_programming
+  run_test_decode_ways(df[df["function"] == "num_decodings"])
 
   run_test_bulls_cows()
   run_non_decreasing_subsequence()
   run_test_ransom_note()
   run_test_remove_nth_node()
   run_test_top_k_frequent_element()
-  run_test_find_farmland()
-  run_test_num_squares()
   run_test_remove_k_digits()
-  run_test_decode_ways()
