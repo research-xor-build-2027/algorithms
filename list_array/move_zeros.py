@@ -30,9 +30,11 @@ def move_zeroes(nums: list[int]) -> None:
 
 if __name__ == "__main__":
   nums_one = [0, 1, 0, 3, 12]
-  assert move_zeroes(nums_one) == [1, 3, 12, 0, 0]
+  move_zeroes(nums_one)
+  assert nums_one == [1, 3, 12, 0, 0]
   nums_two = [0, 4, 2, 3, 4, 1, 0, 0, 8]
-  assert move_zeroes(nums_two) == [4, 2, 3, 4, 1, 8, 0, 0, 0]
+  move_zeroes(nums_two)
+  assert nums_two == [4, 2, 3, 4, 1, 8, 0, 0, 0]
 
 """
 Space Complexity : O(1). Only constant space is used.
