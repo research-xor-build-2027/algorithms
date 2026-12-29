@@ -62,6 +62,26 @@ num_squares,500,2
 num_squares,5000,2
 num_squares,5200,2
 num_squares,5222,3
+rotten_oranges,"[[2,1,1],[1,1,0],[0,1,1]]",4
+rotten_oranges,"[[2,1,1],[0,1,1],[1,0,1]]",-1
+rotten_oranges,"[[0,2]]",0
+rotten_oranges,"[[0]]",0
+rotten_oranges,"[[1]]",-1
+rotten_oranges,"[[2]]",0
+rotten_oranges,"[[2,1,1],[1,1,1],[1,1,2]]",2
+rotten_oranges,"[[2,0,1],[0,0,0],[1,0,2]]",-1
+rotten_oranges,"[[1,1,1],[1,2,1],[1,1,1]]",2
+rotten_oranges,"[[2,2,0,1],[1,1,0,1],[0,1,1,1]]",6
+rotten_oranges,"[[0,0,0],[0,0,0]]",0
+rotten_oranges,"[[1,1,1],[1,1,1]]",-1
+rotten_oranges,"[[2,2,2],[2,2,2]]",0
+rotten_oranges,"[[2,1,1,1,1,1]]",5
+rotten_oranges,"[[2],[1],[1],[1],[1]]",4
+rotten_oranges,"[[1,1,1,1,2]]",4
+rotten_oranges,"[[2,1,0,2,1],[1,0,1,1,0],[1,1,1,0,1]]",-1
+rotten_oranges,"[[2,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,1]]",6
+rotten_oranges,"[[2,1,1,1],[1,1,0,0],[0,1,0,1],[0,1,1,1]]",7
+rotten_oranges,"[[2,1,0,1],[1,1,0,1],[0,0,0,0],[1,1,1,2]]",-1
 num_decodings,"06",0
 num_decodings,"12",2
 num_decodings,"44",1
@@ -106,6 +126,16 @@ appeal_sum,"helloworld",171
 appeal_sum,"hello",29
 appeal_sum,"world",35
 appeal_sum,"testing",80
+appeal_sum,"abbca",28
+appeal_sum,"code",20
+appeal_sum,"a",1
+appeal_sum,"aaaa",10
+appeal_sum,"abc",10
+appeal_sum,"abacaba",61
+appeal_sum,"zzzzz",15
+appeal_sum,"leetcode",105
+appeal_sum,"banana",40
+appeal_sum,"abcdefghijklmnopqrstuvwxyz",3276
 bulls_and_cows,"[1807, 7810]",1A3B
 bulls_and_cows,"[1123, 2111]",1A2B
 bulls_and_cows,"[1, 0]",0A0B
