@@ -2,7 +2,9 @@
 
 """1201. Ugly Number III (Added Dec 12 2026).
 
-An ugly number is a positive integer that is divisible by a, b, or c. Given four integers n, a, b, and c, return the nth ugly number.
+An ugly number is a positive integer that is divisible by a, b, or c.
+
+Given four integers n, a, b, and c, return the nth ugly number.
 
 Example 1:
 Input: n = 3, a = 2, b = 3, c = 5
@@ -20,9 +22,9 @@ Output: 10
 Explanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5th is 10.
 
 Constraints:
-1 <= n, a, b, c <= 10**9
-1 <= a * b * c <= 10**18
-It is guaranteed that the result will be in range [1, 2 * 109].
+- 1 <= n, a, b, c <= 10^9
+- 1 <= a * b * c <= 10^18
+- It is guaranteed that the result will be in range [1, 2 * 10^9].
 """
 
 import math

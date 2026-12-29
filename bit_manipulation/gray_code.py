@@ -1,16 +1,15 @@
 # Copyright (c) 2026 Greg Soh. All rights reserved.
 
-"""89. Gray Code.
+"""89. Gray Code (Added Dec 17 2026).
 
 An n-bit gray code sequence is a sequence of 2^n integers where:
+- Every integer is in the inclusive range [0, 2^n - 1],
+- The first integer is 0,
+- An integer appears no more than once in the sequence,
+- The binary representation of every pair of adjacent integers differs by exactly one bit, and
+- The binary representation of the first and last integers differs by exactly one bit.
 
-Every integer is in the inclusive range [0, 2^n - 1],
-The first integer is 0,
-An integer appears no more than once in the sequence,
-The binary representation of every pair of adjacent integers differs by exactly one bit, and
-The binary representation of the first and last integers differs by exactly one bit.
 Given an integer n, return any valid n-bit gray code sequence.
-
 
 Example 1:
 Input: n = 2
@@ -32,7 +31,7 @@ Input: n = 1
 Output: [0,1]
 
 Constraints:
-1 <= n <= 16
+- 1 <= n <= 16
 """
 
 
@@ -53,5 +52,6 @@ if __name__ == "__main__":
 """
 Time complexity: O(2^n)
 Space complexity: O(1)
-The space occupied by the output result is not considered in the space complexity analysis. So overall no extra space is used in this approach.
+The space occupied by the output result is not considered in the space complexity analysis. So overall no extra space is
+used in this approach.
 """

@@ -72,6 +72,34 @@ num_decodings,"20293474563",1
 num_decodings,"2029347453263",2
 num_decodings,"1221223422112232222",2205
 num_decodings,"12212234221122321111111222233221222111222222",164095659
+encode_decode,"[""Hello"", ""World""]","5#Hello5#World"
+encode_decode,"[""""]","0#"
+encode_decode,"["""", """"]","0#0#"
+encode_decode,"[""a""]","1#a"
+encode_decode,"[""a#b"", ""12#"", """"]","3#a#b3#12#0#"
+encode_decode,"[""#"", ""##"", ""###""]","1##2###3####"
+encode_decode,"[""3#abc"", ""10#""]","5#3#abc3#10#"
+encode_decode,"[""a,b"", ""it's""]","3#a,b4#it's"
+encode_decode,"[""abcdefghij"", ""0123456789""]","10#abcdefghij10#0123456789"
+encode_decode,"["""", ""a"", """"]","0#1#a0#"
+encode_decode,"[""a"", ""b"", ""c"", ""d"", ""e""]","1#a1#b1#c1#d1#e"
+encode_decode,"[""same"", ""same"", ""same""]","4#same4#same4#same"
+encode_decode,"["" ""]","1# "
+encode_decode,"[""  lead"", ""trail  ""]","6#  lead7#trail  "
+encode_decode,"[""0#""]","2#0#"
+encode_decode,"[""0#0#"", """"]","4#0#0#0#"
+encode_decode,"[""5#Hello"", ""5#World""]","7#5#Hello7#5#World"
+encode_decode,"[""1"", ""22"", ""333""]","1#12#223#333"
+encode_decode,"[""12345"", ""67890#""]","5#123456#67890#"
+encode_decode,"[""#5"", ""5#"", ""#5#""]","2##52#5#3##5#"
+encode_decode,"[""UPPER"", ""lower"", ""MiXeD""]","5#UPPER5#lower5#MiXeD"
+encode_decode,"[""a:b"", ""c;d"", ""e|f""]","3#a:b3#c;d3#e|f"
+encode_decode,"[""[x]"", ""{y}"", ""(z)""]","3#[x]3#{y}3#(z)"
+encode_decode,"[""user@example.com"", ""https://example.com/a?b=1#top""]","16#user@example.com29#https://example.com/a?b=1#top"
+encode_decode,"[""!@$%^&*()"", ""-_=+""]","9#!@$%^&*()4#-_=+"
+encode_decode,"[""xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx""]","100#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+encode_decode,"[""yyyyyyyyy"", ""zzzzzzzzzz"", ""wwwwwwwwwww""]","9#yyyyyyyyy10#zzzzzzzzzz11#wwwwwwwwwww"
+encode_decode,"[""the quick brown fox"", ""jumps over"", ""the lazy dog""]","19#the quick brown fox10#jumps over12#the lazy dog"
 appeal_sum,"abbca",28
 appeal_sum,"code",20
 appeal_sum,"helloworld",171

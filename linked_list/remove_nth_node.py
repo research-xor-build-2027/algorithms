@@ -17,10 +17,10 @@ Input: head = [1,2], n = 1
 Output: [1]
 
 Constraints:
-The number of nodes in the list is sz.
-1 <= sz <= 30
-0 <= Node.val <= 100
-1 <= n <= sz
+- The number of nodes in the list is sz.
+- 1 <= sz <= 30
+- 0 <= Node.val <= 100
+- 1 <= n <= sz
 """
 
 import sys
@@ -61,7 +61,8 @@ if __name__ == "__main__":
 
 """
 Time complexity : O(L).
-The algorithm makes two traversal of the list, first to calculate list length L and second to find the (L-n) th node. There are 2L-n operations and time complexity is O(L).
+The algorithm makes two traversal of the list, first to calculate list length L and second to find the (L-n) th node.
+There are 2L-n operations and time complexity is O(L).
 
 Space complexity : O(1).
 We only used constant extra space.

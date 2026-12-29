@@ -1,9 +1,9 @@
 # Copyright (c) 2026 Greg Soh. All rights reserved.
 
-"""402. Remove K Digits.
+"""402. Remove K Digits (Added Dec 16 2026).
 
-Given string num representing a non-negative integer num, and an integer k, return the smallest possible integer after removing k digits from num.
-
+Given string num representing a non-negative integer num, and an integer k, return the smallest possible integer after
+removing k digits from num.
 
 Example 1:
 Input: num = "1432219", k = 3
@@ -20,11 +20,10 @@ Input: num = "10", k = 2
 Output: "0"
 Explanation: Remove all the digits from the number and it is left with nothing which is 0.
 
-
 Constraints:
-1 <= k <= num.length <= 105
-num consists of only digits.
-num does not have any leading zeros except for the zero itself.
+- 1 <= k <= num.length <= 10^5
+- num consists of only digits.
+- num does not have any leading zeros except for the zero itself.
 """
 
 
