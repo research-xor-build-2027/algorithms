@@ -18,6 +18,7 @@ from bit_manipulation.add_binary import add_binary
 from bit_manipulation.gray_code import gray_code
 from breadth_first_search.find_all_groups import find_farmland
 from breadth_first_search.perfect_squares import num_squares
+from design.encode_decode_string import Codec
 from dynamic_programming.decode_ways import num_decodings
 from general_counting.total_appeal_of_string import appeal_sum
 from hash_map.bulls_cows import get_hint
@@ -27,8 +28,8 @@ from heap.top_k_frequent_elements import top_k_frequent
 from linked_list.remove_nth_node import remove_nth_from_end
 from list_array.move_zeros import move_zeroes
 from sorting.sort_colors import sort_colors
-from sorting.wiggle_sort import wiggle_sort
 from sorting.wiggle_sort import check_wiggle_sort
+from sorting.wiggle_sort import wiggle_sort
 from stack.remove_k_digits import remove_k_digits
 
 
@@ -91,6 +92,19 @@ def run_test_num_squares(df: pd.DataFrame) -> None:
     assert num_squares(int(row["input"])) == int(row["output"])
   end_time = timeit.default_timer()
   print("The time took to run num_squares is", end_time - start_time)
+
+
+def run_test_encode_decode_string(df: pd.DataFrame) -> None:
+  """Time encode_decode on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = json.loads(row["input"])
+    codec = Codec()
+    encoded_string = codec.encode(arr)
+    assert encoded_string == str(row["output"])
+    assert codec.decode(encoded_string) == arr
+  end_time = timeit.default_timer()
+  print("The time took to run encode_decode is", end_time - start_time)
 
 
 def run_test_decode_ways(df: pd.DataFrame) -> None:
@@ -178,6 +192,7 @@ def run_test_move_zeroes(df: pd.DataFrame) -> None:
   end_time = timeit.default_timer()
   print("The time took to move_zeroes is", end_time - start_time)
 
+
 def run_test_sort_colors(df: pd.DataFrame) -> None:
   """Time sort_colors on a sample input."""
   start_time = timeit.default_timer()
@@ -188,6 +203,7 @@ def run_test_sort_colors(df: pd.DataFrame) -> None:
     assert arr == output
   end_time = timeit.default_timer()
   print("The time took to sort_colors is", end_time - start_time)
+
 
 def run_test_wiggle_sort(df: pd.DataFrame) -> None:
   """Time wiggle_sort on a sample input."""
@@ -218,6 +234,8 @@ if __name__ == "__main__":
   # bit_manipulation
   run_test_add_binary(df[df["function"] == "add_binary"])
   run_test_gray_code(df[df["function"] == "gray_code"])
+  # design
+  run_test_encode_decode_string(df[df["function"] == "encode_decode"])
   # breadth_first_search
   run_test_find_farmland(df[df["function"] == "findFarmland"])
   run_test_num_squares(df[df["function"] == "num_squares"])

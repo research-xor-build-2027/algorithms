@@ -1,6 +1,8 @@
 # Copyright (c) 2026 Greg Soh. All rights reserved.
 
-"""280. Given an integer array nums, reorder it such that nums[0] <= nums[1] >= nums[2] <= nums[3].
+"""280. Wiggle Sort (Added Dec 28 2026).
+
+Given an integer array nums, reorder it such that nums[0] <= nums[1] >= nums[2] <= nums[3].
 
 You may assume the input array always has a valid answer.
 
@@ -13,11 +15,10 @@ Example 2:
 Input: nums = [6,6,5,6,3,8]
 Output: [6,6,5,6,3,8]
 
-
 Constraints:
-1 <= nums.length <= 5 * 104
-0 <= nums[i] <= 104
-It is guaranteed that there will be an answer for the given input nums.
+- 1 <= nums.length <= 5 * 10^4
+- 0 <= nums[i] <= 10^4
+- It is guaranteed that there will be an answer for the given input nums.
 """
 
 
