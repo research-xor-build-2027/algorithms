@@ -261,7 +261,7 @@ if __name__ == "__main__":
   # design
   run_test_encode_decode_string(df[df["function"] == "encode_decode"])
   # breadth_first_search
-  run_test_find_farmland(df[df["function"] == "findFarmland"])
+  run_test_find_farmland(df[df["function"] == "find_farmland"])
   run_test_num_squares(df[df["function"] == "num_squares"])
   run_test_rotten_oranges(df[df["function"] == "rotten_oranges"])
   # dynamic_programming
