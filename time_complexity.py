@@ -18,6 +18,7 @@ from bit_manipulation.add_binary import add_binary
 from bit_manipulation.gray_code import gray_code
 from breadth_first_search.find_all_groups import find_farmland
 from breadth_first_search.perfect_squares import num_squares
+from breadth_first_search.rotten_oranges import oranges_rotting
 from design.encode_decode_string import Codec
 from dynamic_programming.decode_ways import num_decodings
 from general_counting.total_appeal_of_string import appeal_sum
@@ -92,6 +93,16 @@ def run_test_num_squares(df: pd.DataFrame) -> None:
     assert num_squares(int(row["input"])) == int(row["output"])
   end_time = timeit.default_timer()
   print("The time took to run num_squares is", end_time - start_time)
+
+
+def run_test_rotten_oranges(df: pd.DataFrame) -> None:
+  """Time rotten_oranges on a sample input."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    arr = np.array(json.loads(row["input"]), dtype=int)
+    assert oranges_rotting(arr) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to rotten_oranges is", end_time - start_time)
 
 
 def run_test_encode_decode_string(df: pd.DataFrame) -> None:
@@ -241,6 +252,7 @@ if __name__ == "__main__":
   # breadth_first_search
   run_test_find_farmland(df[df["function"] == "findFarmland"])
   run_test_num_squares(df[df["function"] == "num_squares"])
+  run_test_rotten_oranges(df[df["function"] == "rotten_oranges"])
   # dynamic_programming
   run_test_decode_ways(df[df["function"] == "num_decodings"])
   # general counting
