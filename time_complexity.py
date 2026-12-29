@@ -141,9 +141,7 @@ def run_test_non_decreasing_subsequence(df: pd.DataFrame) -> None:
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
     output = np.array(json.loads(row["output"]), dtype=object)
-    assert compare_two_lists_nested(
-      find_sequence(arr), list(output)
-    )
+    assert compare_two_lists_nested(find_sequence(arr), list(output))
   end_time = timeit.default_timer()
   print("The time took to run non_decreasing_subsequence is", end_time - start_time)
 
@@ -176,7 +174,11 @@ def run_test_remove_nth_node(df: pd.DataFrame) -> None:
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
     output = np.array(json.loads(row["output"]), dtype=int)
-    assert compare_two_linked_list(remove_nth_from_end(python_list_to_linked_list(arr[:-1]), int(arr[-1])), python_list_to_linked_list(output), len(output))
+    assert compare_two_linked_list(
+      remove_nth_from_end(python_list_to_linked_list(arr[:-1]), int(arr[-1])),
+      python_list_to_linked_list(output),
+      len(output),
+    )
   end_time = timeit.default_timer()
   print("The time took to run remove_nth_node is", end_time - start_time)
 

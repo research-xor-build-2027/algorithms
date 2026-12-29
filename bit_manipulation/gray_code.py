@@ -52,5 +52,6 @@ if __name__ == "__main__":
 """
 Time complexity: O(2^n)
 Space complexity: O(1)
-The space occupied by the output result is not considered in the space complexity analysis. So overall no extra space is used in this approach.
+The space occupied by the output result is not considered in the space complexity analysis. So overall no extra space is
+used in this approach.
 """

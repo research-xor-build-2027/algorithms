@@ -57,6 +57,7 @@ if __name__ == "__main__":
 
 
 """
-Time complexity : O(N+Nlogk) if k < N and O(1) in the particular case of N=k. That ensures time complexity to be better than O(NlogN).
+Time complexity : O(N+Nlogk) if k < N and O(1) in the particular case of N=k. That ensures time complexity to be better
+than O(NlogN).
 Space complexity : O(N+k) to store the hash map with not more N elements and a heap with k elements.
 """

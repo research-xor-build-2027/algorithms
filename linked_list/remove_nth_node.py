@@ -61,7 +61,8 @@ if __name__ == "__main__":
 
 """
 Time complexity : O(L).
-The algorithm makes two traversal of the list, first to calculate list length L and second to find the (L-n) th node. There are 2L-n operations and time complexity is O(L).
+The algorithm makes two traversal of the list, first to calculate list length L and second to find the (L-n) th node.
+There are 2L-n operations and time complexity is O(L).
 
 Space complexity : O(1).
 We only used constant extra space.
