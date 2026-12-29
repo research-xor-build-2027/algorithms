@@ -27,6 +27,21 @@ nth_ugly_number,"[110000, 159, 177, 531]",9296412
 nth_ugly_number,"[110000, 1591, 1771, 5312]",79659779
 nth_ugly_number,"[140000, 1591, 1771, 5312]",101384832
 nth_ugly_number,"[1480000, 1591, 1771, 5312]",1071793261
+square_root,5,2
+square_root,6,2
+square_root,7,2
+square_root,8,2
+square_root,9,3
+square_root,10,3
+square_root,11,3
+square_root,12,3
+square_root,15133,123
+square_root,103684,322
+square_root,5438245,2332
+square_root,5438288,2332
+square_root,100060010,10003
+square_root,534673144,23123
+square_root,9746033288,98722
 add_binary,"[11, 1]",100
 add_binary,"[1010, 1011]",10101
 add_binary,"[1010101010, 101010101]",1111111111

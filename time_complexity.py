@@ -13,6 +13,7 @@ from _general import compare_two_lists
 from _general import compare_two_lists_nested
 from _general import python_list_to_linked_list
 from binary_search.find_minimum_rotated_sorted_array import find_min_rotated_sorted_array
+from binary_search.square_root import square_root
 from binary_search.ugly_number_three import nth_ugly_number
 from bit_manipulation.add_binary import add_binary
 from bit_manipulation.gray_code import gray_code
@@ -44,8 +45,17 @@ def run_test_find_min_rotated_sorted_array(df: pd.DataFrame) -> None:
   print("The time took to run find_min_rotated_sorted_array is", end_time - start_time)
 
 
+def run_test_square_root(df: pd.DataFrame) -> None:
+  """Time square_root on sample inputs."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    assert square_root(int(row["input"])) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to run square_root is", end_time - start_time)
+
+
 def run_test_ugly_number_three(df: pd.DataFrame) -> None:
-  """Time ugly_number_three on a sample input."""
+  """Time ugly_number_three on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -244,6 +254,7 @@ if __name__ == "__main__":
   # binary_search
   run_test_find_min_rotated_sorted_array(df[df["function"] == "find_min_rotated_sorted_array"])
   run_test_ugly_number_three(df[df["function"] == "nth_ugly_number"])
+  run_test_square_root(df[df["function"] == "square_root"])
   # bit_manipulation
   run_test_add_binary(df[df["function"] == "add_binary"])
   run_test_gray_code(df[df["function"] == "gray_code"])
