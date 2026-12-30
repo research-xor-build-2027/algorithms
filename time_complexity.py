@@ -12,6 +12,7 @@ from _general import compare_two_linked_list
 from _general import compare_two_lists
 from _general import compare_two_lists_nested
 from _general import python_list_to_linked_list
+from basic_operations.reverse_integer import reverse_integer
 from binary_search.find_minimum_rotated_sorted_array import find_min_rotated_sorted_array
 from binary_search.square_root import square_root
 from binary_search.ugly_number_three import nth_ugly_number
@@ -36,6 +37,15 @@ from sorting.wiggle_sort import wiggle_sort
 from stack.remove_k_digits import remove_k_digits
 
 
+def run_test_reverse_integer(df: pd.DataFrame) -> None:
+  """Time reverse_integer on sample inputs."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    assert reverse_integer(int(row["input"])) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to run reverse_integer is", end_time - start_time)
+
+
 def run_test_find_min_rotated_sorted_array(df: pd.DataFrame) -> None:
   """Time run_test_find_min_rotated_sorted_array on sample inputs."""
   start_time = timeit.default_timer()
@@ -47,7 +57,7 @@ def run_test_find_min_rotated_sorted_array(df: pd.DataFrame) -> None:
 
 
 def run_test_square_root(df: pd.DataFrame) -> None:
-  """Time square_root on sample inputs."""
+  """Time run_test_square_root on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     assert square_root(int(row["input"])) == int(row["output"])
@@ -56,7 +66,7 @@ def run_test_square_root(df: pd.DataFrame) -> None:
 
 
 def run_test_ugly_number_three(df: pd.DataFrame) -> None:
-  """Time ugly_number_three on sample inputs."""
+  """Time run_test_ugly_number_three on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -76,7 +86,7 @@ def run_test_add_binary(df: pd.DataFrame) -> None:
 
 
 def run_test_gray_code(df: pd.DataFrame) -> None:
-  """Time gray_code on sample inputs."""
+  """Time run_test_gray_code on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = int(row["input"])
@@ -87,7 +97,7 @@ def run_test_gray_code(df: pd.DataFrame) -> None:
 
 
 def run_test_find_farmland(df: pd.DataFrame) -> None:
-  """Time find_farmland on sample inputs."""
+  """Time run_test_find_farmland on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -98,7 +108,7 @@ def run_test_find_farmland(df: pd.DataFrame) -> None:
 
 
 def run_test_num_squares(df: pd.DataFrame) -> None:
-  """Time num_squares on sample inputs."""
+  """Time run_test_num_squares on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     assert num_squares(int(row["input"])) == int(row["output"])
@@ -107,7 +117,7 @@ def run_test_num_squares(df: pd.DataFrame) -> None:
 
 
 def run_test_rotten_oranges(df: pd.DataFrame) -> None:
-  """Time rotten_oranges on sample inputs."""
+  """Time run_test_rotten_oranges on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -130,7 +140,7 @@ def run_test_encode_decode_string(df: pd.DataFrame) -> None:
 
 
 def run_test_decode_ways(df: pd.DataFrame) -> None:
-  """Time decode_ways on sample inputs."""
+  """Time run_test_decode_ways on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     assert num_decodings(str(row["input"])) == int(row["output"])
@@ -139,7 +149,7 @@ def run_test_decode_ways(df: pd.DataFrame) -> None:
 
 
 def run_test_appeal_sum(df: pd.DataFrame) -> None:
-  """Time appeal_sum on sample inputs."""
+  """Time run_test_appeal_sum on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     assert appeal_sum(str(row["input"])) == int(row["output"])
@@ -148,7 +158,7 @@ def run_test_appeal_sum(df: pd.DataFrame) -> None:
 
 
 def run_test_bulls_cows(df: pd.DataFrame) -> None:
-  """Time bulls_cows on sample inputs."""
+  """Time run_test_bulls_cows on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -158,7 +168,7 @@ def run_test_bulls_cows(df: pd.DataFrame) -> None:
 
 
 def run_test_k_distinct_string(df: pd.DataFrame) -> None:
-  """Time k distinct string on sample inputs."""
+  """Time run_test_k_distinct_string on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = json.loads(row["input"])
@@ -171,7 +181,7 @@ def run_test_k_distinct_string(df: pd.DataFrame) -> None:
 
 
 def run_test_non_decreasing_subsequence(df: pd.DataFrame) -> None:
-  """Time non_decreasing_subsequence on sample inputs."""
+  """Time run_test_non_decreasing_subsequence on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -182,7 +192,7 @@ def run_test_non_decreasing_subsequence(df: pd.DataFrame) -> None:
 
 
 def run_test_ransom_note(df: pd.DataFrame) -> None:
-  """Time ransom_note on sample inputs."""
+  """Time run_test_ransom_note on sample inputs."""
   start_time = timeit.default_timer()
   df["output"] = df["output"].map({"True": True, "False": False})
   for _, row in df.iterrows():
@@ -193,7 +203,7 @@ def run_test_ransom_note(df: pd.DataFrame) -> None:
 
 
 def run_test_top_k_frequent_element(df: pd.DataFrame) -> None:
-  """Time top_k_frequent_element on sample inputs."""
+  """Time run_test_top_k_frequent_element on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -204,7 +214,7 @@ def run_test_top_k_frequent_element(df: pd.DataFrame) -> None:
 
 
 def run_test_remove_nth_node(df: pd.DataFrame) -> None:
-  """Time remove_nth_node on sample inputs."""
+  """Time run_test_remove_nth_node on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -231,7 +241,7 @@ def run_test_move_zeroes(df: pd.DataFrame) -> None:
 
 
 def run_test_sort_colors(df: pd.DataFrame) -> None:
-  """Time sort_colors on sample inputs."""
+  """Time run_test_sort_colors on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = json.loads(row["input"])
@@ -254,7 +264,7 @@ def run_test_wiggle_sort(df: pd.DataFrame) -> None:
 
 
 def run_test_remove_k_digits(df: pd.DataFrame) -> None:
-  """Time remove_k_digits on sample inputs."""
+  """Time run_test_remove_k_digits on sample inputs."""
   start_time = timeit.default_timer()
   for _, row in df.iterrows():
     arr = np.array(json.loads(row["input"]), dtype=int)
@@ -265,6 +275,8 @@ def run_test_remove_k_digits(df: pd.DataFrame) -> None:
 
 if __name__ == "__main__":
   df = pd.read_csv("data.csv", names=["function", "input", "output"])
+  # basic_operations
+  run_test_reverse_integer(df[df["function"] == "reverse_integer"])
   # binary_search
   run_test_find_min_rotated_sorted_array(df[df["function"] == "find_min_rotated_sorted_array"])
   run_test_ugly_number_three(df[df["function"] == "nth_ugly_number"])

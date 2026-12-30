@@ -1,4 +1,10 @@
 function,input,output
+reverse_integer,"123","321"
+reverse_integer,"1232","2321"
+reverse_integer,"1234543","3454321"
+reverse_integer,"-12345678","-87654321"
+reverse_integer,"154322212","212223451"
+reverse_integer,"12344345629","0"
 find_min_rotated_sorted_array,"[3, 4, 5, 1, 2]",1
 find_min_rotated_sorted_array,"[4, 5, 6, 7, 0, 1, 2]",0
 find_min_rotated_sorted_array,"[11, 13, 15, 17]",11
