@@ -27,11 +27,11 @@ def reverse_integer(x: int) -> int:
   sign = -1 if x < 0 else 1
   reverse, x = 0, abs(x)
   while x > 0:
-      digit = x % 10
-      x //= 10
-      if reverse > (2**31 - 1 - digit) / 10:
-          return 0
-      reverse = reverse * 10 + digit
+    digit = x % 10
+    x //= 10
+    if reverse > (2**31 - 1 - digit) / 10:
+      return 0
+    reverse = reverse * 10 + digit
   return sign * reverse
 
 
