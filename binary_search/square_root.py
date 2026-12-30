@@ -31,11 +31,11 @@ def square_root(x: int) -> int:
   """
   low, high = 0, x // 2 + 1
   while low < high:
-      mid = low + (high - low) // 2
-      if mid * mid < x:
-          low = mid + 1
-      else:
-          high = mid
+    mid = low + (high - low) // 2
+    if mid * mid < x:
+      low = mid + 1
+    else:
+      high = mid
   return low if low * low == x else low - 1
 
 

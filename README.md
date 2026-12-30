@@ -32,7 +32,7 @@ with the problem statement, and every solution is checked against sample cases i
 - [`ruff`](https://docs.astral.sh/ruff/) for linting and formatting
 
 ```bash
-pip install numpy pandas ruff
+pip3 install numpy pandas ruff
 ```
 
 ## CLI Usage

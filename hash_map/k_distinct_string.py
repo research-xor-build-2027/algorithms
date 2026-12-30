@@ -40,13 +40,13 @@ def kth_distinct(arr: list[str], k: int) -> str:
   counter = {}
   array = []
   for element in arr:
-      if element in counter:
-          if counter[element] == 1:
-              array.remove(element)
-          counter[element] += 1
-      else:
-          counter[element] = 1
-          array.append(element)
+    if element in counter:
+      if counter[element] == 1:
+        array.remove(element)
+      counter[element] += 1
+    else:
+      counter[element] = 1
+      array.append(element)
   return array[k - 1] if len(array) >= k else ""
 
 
