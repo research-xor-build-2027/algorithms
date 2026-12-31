@@ -181,6 +181,16 @@ bulls_and_cows,"[11, 10]",1A0B
 bulls_and_cows,"[10, 11]",1A0B
 bulls_and_cows,"[5555, 5155]",3A0B
 bulls_and_cows,"[123456, 654321]",0A6B
+confusing_number,11,False
+confusing_number,12,False
+confusing_number,234232342343,False
+confusing_number,9882837,False
+confusing_number,6161,True
+confusing_number,101161,True
+confusing_number,1100,True
+confusing_number,61618,True
+confusing_number,1198106089,True
+confusing_number,616186981968,True
 k_distinct_string,"[""d"", ""b"", ""c"", ""b"", ""c"", ""a"", 2]","a"
 k_distinct_string,"[""aaa"", ""aa"", ""a"", 1]","aaa"
 k_distinct_string,"[""a"", ""b"", ""a"", 3]",""
