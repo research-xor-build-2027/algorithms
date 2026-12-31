@@ -25,6 +25,7 @@ from design.encode_decode_string import Codec
 from dynamic_programming.decode_ways import num_decodings
 from general_counting.total_appeal_of_string import appeal_sum
 from hash_map.bulls_cows import get_hint
+from hash_map.confusing_number import confusing_number
 from hash_map.k_distinct_string import kth_distinct
 from hash_map.non_decreasing_subsequence import find_sequence
 from hash_map.ransom_note import can_construct
@@ -167,6 +168,16 @@ def run_test_bulls_cows(df: pd.DataFrame) -> None:
   print("The time took to run bulls_cows is", end_time - start_time)
 
 
+def run_test_confusing_number(df: pd.DataFrame) -> None:
+  """Time run_test_confusing_number on sample inputs."""
+  start_time = timeit.default_timer()
+  df["output"] = df["output"].map({"True": True, "False": False})
+  for _, row in df.iterrows():
+    assert confusing_number(int(row["input"])) == row["output"]
+  end_time = timeit.default_timer()
+  print("The time took to run confusing_number is", end_time - start_time)
+
+
 def run_test_k_distinct_string(df: pd.DataFrame) -> None:
   """Time run_test_k_distinct_string on sample inputs."""
   start_time = timeit.default_timer()
@@ -296,6 +307,7 @@ if __name__ == "__main__":
   run_test_appeal_sum(df[df["function"] == "appeal_sum"])
   # hashmap
   run_test_bulls_cows(df[df["function"] == "bulls_and_cows"])
+  run_test_confusing_number(df[df["function"] == "confusing_number"])
   run_test_k_distinct_string(df[df["function"] == "k_distinct_string"])
   run_test_non_decreasing_subsequence(df[df["function"] == "non_decreasing_subsequence"])
   run_test_ransom_note(df[df["function"] == "ransom_note"])
