@@ -1,15 +1,14 @@
 # algorithms
-Algorithmic challenges, data structure problems, optimization problems, computational puzzles
+Implementations covering graph algorithms, dynamic programming, search and optimization, core data structures, and computational puzzles, with complexity analysis for each. Source code available upon request.
 
-Python solutions to LeetCode-style problems, grouped by technique. Each solution has a Google-style docstring
-with the problem statement, and every solution is checked against sample cases in `data.csv`.
+Python solutions to problems, grouped by technique. Each solution has a Google-style docstring with the problem statement, and every solution is checked against sample cases in `data.csv`.
 
 ## Example Problems
 
 | Folder | Problem | File |
 | --- | --- | --- |
 | `binary_search` | Find Minimum in Rotated Sorted Array | `find_minimum_rotated_sorted_array.py` |
-| `bit_manipulation` | Gray Code | `gray_code.py` |
+| `bit_manipulation` | Add Binary | `add_binary.py` |
 | `breadth_first_search` | Find All Groups of Farmland | `find_all_groups.py` |
 | `dynamic_programming` | Decode Ways | `decode_ways.py` |
 | `general_counting` | Total Appeal of a String | `total_appeal_of_string.py` |
@@ -19,9 +18,9 @@ with the problem statement, and every solution is checked against sample cases i
 ```
 .
 ├── <topic>/              # One folder per technique, one file per problem
-├── _general.py           # Shared test helpers (ListNode, linked-list builders, list comparisons)
-├── data.csv              # Test cases: function,input,output
-├── time_complexity.py    # Runs every solution against data.csv and prints its run time
+├── _general.py           # Shared test helpers
+├── data.csv              # Test cases
+├── time_complexity.py    
 └── pyproject.toml        # Ruff configuration
 ```
 
