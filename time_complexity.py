@@ -23,6 +23,7 @@ from breadth_first_search.perfect_squares import num_squares
 from breadth_first_search.rotten_oranges import oranges_rotting
 from design.encode_decode_string import Codec
 from dynamic_programming.decode_ways import num_decodings
+from dynamic_programming.paint_house import min_cost
 from general_counting.total_appeal_of_string import appeal_sum
 from hash_map.bulls_cows import get_hint
 from hash_map.confusing_number import confusing_number
@@ -147,6 +148,15 @@ def run_test_decode_ways(df: pd.DataFrame) -> None:
     assert num_decodings(str(row["input"])) == int(row["output"])
   end_time = timeit.default_timer()
   print("The time took to decode_ways is", end_time - start_time)
+
+
+def run_test_paint_house(df: pd.DataFrame) -> None:
+  """Time run_test_paint_house on sample inputs."""
+  start_time = timeit.default_timer()
+  for _, row in df.iterrows():
+    assert min_cost(json.loads(row["input"])) == int(row["output"])
+  end_time = timeit.default_timer()
+  print("The time took to run_test_paint_house is", end_time - start_time)
 
 
 def run_test_appeal_sum(df: pd.DataFrame) -> None:
@@ -303,6 +313,7 @@ if __name__ == "__main__":
   run_test_rotten_oranges(df[df["function"] == "rotten_oranges"])
   # dynamic_programming
   run_test_decode_ways(df[df["function"] == "num_decodings"])
+  run_test_paint_house(df[df["function"] == "paint_house"])
   # general counting
   run_test_appeal_sum(df[df["function"] == "appeal_sum"])
   # hashmap
