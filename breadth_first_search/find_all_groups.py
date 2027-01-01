@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Greg Soh. All rights reserved.
+# Copyright (c) 2026 Kuan Wei (Greg) Soh. All rights reserved.
 
 """1992. Find All Groups of Farmland (Added Dec 14 2026).
 

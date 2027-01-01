@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Greg Soh. All rights reserved.
+# Copyright (c) 2026 Kuan Wei (Greg) Soh. All rights reserved.
 
 """Time each algorithm against sample inputs and print how long it took."""
 

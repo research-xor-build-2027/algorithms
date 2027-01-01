@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Greg Soh. All rights reserved.
+# Copyright (c) 2026 Kuan Wei (Greg) Soh. All rights reserved.
 
 """1056. Confusing Number (Added Dec 30 2026).
 A confusing number is a number that when rotated 180 degrees becomes a different number with each digit valid.
