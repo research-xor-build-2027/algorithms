@@ -7,8 +7,13 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data.csv"
 
+
 def cases(label: str) -> list[tuple[str, str]]:
-  """Return the (input, output) rows in data.csv for label, raising if there are none."""
+  """Return the (input, output) rows in data.csv for label, raising if there are none.
+
+  Raises:
+        ValueError: If `data` is not available.
+  """
   with DATA.open(newline="") as f:
     rows = [(r["input"], r["output"]) for r in csv.DictReader(f) if r["function"] == label]
   if not rows:
