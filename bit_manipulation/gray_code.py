@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Greg Soh. All rights reserved.
+# Copyright (c) 2026 Kuan Wei (Greg) Soh. All rights reserved.
 
 """89. Gray Code (Added Dec 17 2026).
 

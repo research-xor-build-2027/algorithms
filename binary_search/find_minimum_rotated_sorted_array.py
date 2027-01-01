@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Greg Soh. All rights reserved.
+# Copyright (c) 2026 Kuan Wei (Greg) Soh. All rights reserved.
 
 """153. Find Minimum in Rotated Sorted Array (Added Dec 16 2026).
 
