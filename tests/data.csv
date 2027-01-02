@@ -1,5 +1,6 @@
 function,input,output
 letter_combinations,"2","[""a"",""b"",""c""]"
+letter_combinations,"3","[""d"",""e"",""f""]"
 letter_combinations,"23","[""ad"",""ae"",""af"",""bd"",""be"",""bf"",""cd"",""ce"",""cf""]"
 letter_combinations,"234","[""adg"",""adh"",""adi"",""aeg"",""aeh"",""aei"",""afg"",""afh"",""afi"",""bdg"",""bdh"",""bdi"",""beg"",""beh"",""bei"",""bfg"",""bfh"",""bfi"",""cdg"",""cdh"",""cdi"",""ceg"",""ceh"",""cei"",""cfg"",""cfh"",""cfi""]"
 reverse_integer,"123","321"
