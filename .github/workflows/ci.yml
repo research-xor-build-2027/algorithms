@@ -27,6 +27,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip3 install numpy pandas
+      - run: pip3 install numpy pytest
       - name: Run every solution against data.csv
-        run: python3 time_complexity.py
+        run: python3 -m pytest

@@ -41,9 +41,6 @@ ignore = [
     "import-private-name", # `_general` is a repo-internal helper module shared by every folder
 ]
 
-[tool.ruff.lint.per-file-ignores]
-"time_complexity.py" = ["print"] # Printing timings is the purpose of this script
-
 [tool.ruff.lint.isort]
 # Required when skip-magic-trailing-comma = true
 split-on-trailing-comma = false
@@ -51,3 +48,7 @@ force-single-line = true # One import per line for cleaner git diffs
 
 [tool.ruff.lint.pydocstyle]
 convention = "google" # Enforce strict Google-style docstrings (or "numpy" / "pep257")
+
+[tool.pytest.ini_options]
+pythonpath = ["."] # Repo root has __init__.py, so put it on sys.path for top-level imports
+testpaths = ["tests"]
