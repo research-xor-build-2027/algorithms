@@ -17,6 +17,7 @@ from _general import compare_two_linked_list
 from _general import compare_two_lists
 from _general import compare_two_lists_nested
 from _general import python_list_to_linked_list
+from backtracking.letter_combinations import letter_combinations
 from basic_operations.reverse_integer import reverse_integer
 from binary_search.find_minimum_rotated_sorted_array import find_min_rotated_sorted_array
 from binary_search.square_root import square_root
@@ -73,6 +74,14 @@ def cases(label: str) -> list[tuple[str, str]]:
     msg = f"no rows in data.csv for {label!r}"
     raise ValueError(msg)
   return list(rows)
+
+
+# backtracking
+@pytest.mark.parametrize(("inp", "out"), cases("letter_combinations"))
+def test_letter_combinations(inp: str, out: str) -> None:
+  """letter_combinations matches data.csv."""
+  output = json.loads(out)
+  assert compare_two_lists(letter_combinations(str(inp)), output)
 
 
 # basic_operations
