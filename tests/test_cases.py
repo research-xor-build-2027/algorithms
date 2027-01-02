@@ -30,6 +30,7 @@ from breadth_first_search.rotten_oranges import oranges_rotting
 from design.encode_decode_string import Codec
 from dynamic_programming.decode_ways import num_decodings
 from dynamic_programming.paint_house import min_cost
+from general_counting.fuel_station import can_complete_circuit
 from general_counting.total_appeal_of_string import appeal_sum
 from hash_map.bulls_cows import get_hint
 from hash_map.confusing_number import confusing_number
@@ -174,6 +175,13 @@ def test_paint_house(inp: str, out: str) -> None:
 
 
 # general_counting
+@pytest.mark.parametrize(("inp", "out"), cases("can_complete_circuit"))
+def test_can_complete_circuit(inp: str, out: str) -> None:
+  """can_complete_circuit matches data.csv."""
+  inputs = json.loads(inp)
+  assert can_complete_circuit(inputs[0], inputs[1]) == int(out)
+
+
 @pytest.mark.parametrize(("inp", "out"), cases("appeal_sum"))
 def test_appeal_sum(inp: str, out: str) -> None:
   """appeal_sum matches data.csv."""
