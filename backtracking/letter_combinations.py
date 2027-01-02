@@ -22,17 +22,17 @@ digits[i] is a digit in the range ['2', '9'].
 def letter_combinations(digits: str) -> list[str]:
   """Return the letter combinations."""
   mapping = {
-      "2": ["a", "b", "c"],
-      "3": ["d", "e", "f"],
-      "4": ["g", "h", "i"],
-      "5": ["j", "k", "l"],
-      "6": ["m", "n", "o"],
-      "7": ["p", "q", "r", "s"],
-      "8": ["t", "u", "v"],
-      "9": ["w", "x", "y", "z"]
+    "2": ["a", "b", "c"],
+    "3": ["d", "e", "f"],
+    "4": ["g", "h", "i"],
+    "5": ["j", "k", "l"],
+    "6": ["m", "n", "o"],
+    "7": ["p", "q", "r", "s"],
+    "8": ["t", "u", "v"],
+    "9": ["w", "x", "y", "z"],
   }
   if len(digits) == 0:
-      return []
+    return []
 
   def backtrack(idx: int, path: str, combinations: list[str]) -> None:
     if len(path) == len(digits):
@@ -42,7 +42,8 @@ def letter_combinations(digits: str) -> list[str]:
     for letter in letters:
       path += letter
       backtrack(idx + 1, path, combinations)
-      path = path[:len(path) - 1]
+      path = path[: len(path) - 1]
+
   combinations = []
   backtrack(0, "", combinations)
   return combinations
