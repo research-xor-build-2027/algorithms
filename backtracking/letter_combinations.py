@@ -29,10 +29,10 @@ def letter_combinations(digits: str) -> list[str]:
     "6": ["m", "n", "o"],
     "7": ["p", "q", "r", "s"],
     "8": ["t", "u", "v"],
-    "9": ["w", "x", "y", "z"]
+    "9": ["w", "x", "y", "z"],
   }
   if len(digits) == 0:
-      return []
+    return []
 
   def backtrack(idx: int, path: str, combinations: list[str]) -> None:
     if len(path) == len(digits):
@@ -42,7 +42,8 @@ def letter_combinations(digits: str) -> list[str]:
     for letter in letters:
       path += letter
       backtrack(idx + 1, path, combinations)
-      path = path[:len(path) - 1]
+      path = path[: len(path) - 1]
+
   combinations = []
   backtrack(0, "", combinations)
   return combinations
